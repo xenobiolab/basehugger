@@ -1,0 +1,17 @@
+# Outputs
+/results/
+/runs/
+/tmp/
+
+# Created by `basehugger.py setup` and at runtime
+/tools/
+/basehugger_config.json
+/fonts/
+
+# Python
+__pycache__/
+*.pyc
+
+# System
+.DS_Store
+/tests/
