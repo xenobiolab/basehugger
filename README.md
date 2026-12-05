@@ -99,8 +99,8 @@ python basehugger.py inference \
 
 ### prepare
 
-Basecalls (Dorado), aligns (minimap2), keeps the reads of one strand, and
-extracts chunks for the UB ± `--range` bases. Write the UB in the reference with its FASTA letter
+Makes chunks for inference (for training chunks see [Training](#training)). Basecalls (Dorado),
+aligns (minimap2), keeps the reads of one strand, and extracts chunks for the UB ± `--range` bases. Write the UB in the reference with its FASTA letter
 (e.g. `...AAGTPCAGT...`); an [xFASTA](#xfasta) is also accepted. Every UB position in the window
 is labelled as the `-x` UB. A reference with several UB types needs `-x`. A reference with no UB
 written is centred on its middle base (labelled as `-x`, or all DNA without `-x`).
@@ -215,10 +215,11 @@ python xu_train.py \
 ```
 
 The trained model is written to `results/<run_id>/best_model_checkpoint.pth`.
-
-
-
 Use `sb_train.py` for `LSTM-CTC` models.
+
+Training chunks for the published models were made with
+`lib/xu_helper_scripts/xu_mod_chunk_all_batch_basecall_anchor.py` (UB) and
+`lib/xu_helper_scripts/xu_can_chunk_all_batch_basecall_anchor.py` (canonical); usage is at the top of each.
 
 ## xFASTA
 
