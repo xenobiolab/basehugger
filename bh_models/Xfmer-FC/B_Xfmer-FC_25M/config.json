@@ -1,0 +1,181 @@
+{
+    "output_working_directory": "results",
+    "training_chunks": [
+        "training_chunk_storage_bc_anchor/B",
+        "training_chunk_storage_bc_anchor/N44"
+    ],
+    "external_validation_chunks": [
+        "bh_benchmarking_sets/BSn/B/GBA/GBA_+-20_50_50_bc_anchor_chunks_3k_reads.npz"
+    ],
+    "inference_chunks": [
+        "All_context_benchmarking/assembled_testing_sets/center100k/B/240227_BSn_IDT_lib_13500-13999_B_all_context_balanced_ATGCX_100k_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/center100k/Sn/240227_BSn_IDT_lib_13500-13999_Sn_all_context_balanced_ATGCX_100k_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/center100k/P/241004_PZn_ext_lib_part_3_15000-15499_P_all_context_balanced_ATGCX_100k_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/center100k/Zn/241004_PZn_ext_lib_part_3_15000-15499_Zn_all_context_balanced_ATGCX_100k_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/center100k/Ds/241205_DsPx-diol_ext_lib_p2_43500-43999_Ds_all_context_balanced_ATGCX_100k_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/center100k/Px/241205_DsPx-diol_ext_lib_p2_43500-43999_Px_all_context_balanced_ATGCX_100k_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/range20/B/240227_BSn_IDT_lib_13500-13999_B_range20_1000_reads_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/range20/Sn/240227_BSn_IDT_lib_13500-13999_Sn_range20_1000_reads_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/range20/P/241004_PZn_ext_lib_part_3_15000-15499_P_range20_1000_reads_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/range20/Zn/241004_PZn_ext_lib_part_3_15000-15499_Zn_range20_1000_reads_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/range20/Ds/241205_DsPx-diol_ext_lib_p2_43500-43999_Ds_range20_1000_reads_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/range20/Px/241205_DsPx-diol_ext_lib_p2_43500-43999_Px_range20_1000_reads_chunks.npz",
+        "All_context_benchmarking/assembled_testing_sets/range20/N44/240611_N44_ATGC_lib_p2_30000-30574_N44_range20_1000_each_ATGC_chunks.npz"
+    ],
+    "memory_efficient_training": true,
+    "concurrent_chunk_loading": 30,
+    "memory_efficient_temp_dir": "tmp/basehugger_mem_cache",
+    "max_label0_chunks": 20000000,
+    "max_label1_chunks": 5000000,
+    "subsample_seed": null,
+    "model_file": "models/Transformer_w_kmer.py",
+    "model_save_final_checkpoint": true,
+    "model_checkpoint_save_interval": 5,
+    "model_checkpoint": null,
+    "model_checkpoint_finetune": true,
+    "model_freeze_layers": "s_optimization",
+    "model_freeze_layers_verbose": true,
+    "inference_model": null,
+    "inference_checkpoint": "best",
+    "validation_split_ratio": 0.2,
+    "torch_seed": 236529248,
+    "classification_type": "base",
+    "num_epochs": 25,
+    "gen_pretraining_report": false,
+    "training_batch_log": true,
+    "model_mask_focus_base": true,
+    "model_filt_frac": 0.1,
+    "inference_high_conf_filter_threshold": 0.9,
+    "auto_compute_weights": false,
+    "model_class_weights_base": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+    ],
+    "model_class_weights_binary": [
+        1.0,
+        1.0
+    ],
+    "model_conv_channels": 128,
+    "model_lstm_layers": 1,
+    "model_lstm_size": 128,
+    "model_lstm_bidirectional": false,
+    "model_lstm_attention_channel": 32,
+    "model_lstm_attention_kernel_size": 5,
+    "model_lstm_attention_layers": 2,
+    "model_fc_hidden_size": 128,
+    "model_transformer_layers": 1,
+    "model_transformer_size": 128,
+    "model_transformer_num_heads": 8,
+    "model_recycle_num": 1,
+    "model_enable_grad_clipping": true,
+    "model_enable_rolling_mads": true,
+    "model_dropout": 0.3,
+    "batch_size": 512,
+    "learning_rate": 0.0005,
+    "learning_rate_scheduler_enabled": true,
+    "learning_rate_eta_min": 0.0001,
+    "learning_weight_decay": 0.0001,
+    "learning_high_confidence_filter": false,
+    "learning_adaptive_loss": false,
+    "adaptive_loss_overfitting_threshold": 0.1,
+    "adaptive_loss_underfitting_threshold": -0.05,
+    "adaptive_loss_weight_reduction_factor": 0.7,
+    "adaptive_loss_weight_increase_factor": 1.2,
+    "cascade_prior_model": "bbaa-0cc8-7481-c024",
+    "cascade_prior_checkpoint_type": "final",
+    "cascade_feature_batch_size": 512,
+    "learning_weight_misclassification": 3.0,
+    "learning_weight_low_confidence": 2.0,
+    "learning_filter_max_fraction_skip": 0.08,
+    "learning_filter_confidence_threshold": 0.8,
+    "learning_filter_max_confidence_threshold": 0.95,
+    "learning_patience": 10,
+    "learning_breach_threshold": 0.95,
+    "learning_regression_threshold": 0.9,
+    "augmentation_noise_level": 0.04,
+    "augmention_mask_sequence_features": 1,
+    "device_prefetch_factor": 8,
+    "device_num_workers": 8,
+    "chunk_context": "50 50",
+    "kmer_context": "4 4",
+    "bc_anchor": true,
+    "xna_base_pairs": [
+        "DP",
+        "BS",
+        "JV",
+        "XK"
+    ],
+    "default_strand": "+",
+    "filter_indels": true,
+    "filter_focus_indels": false,
+    "OUTPUT_PREFIX": "consensus_basecall",
+    "SHOW_PLOT": false,
+    "SAVE_FIGURES": true,
+    "SHOW_ORIGINAL_BASECALLS": true,
+    "SHOW_NAIVE_MAX_PROB": true,
+    "BASECALL_HEATMAP_VALUE_MODES_TO_PLOT": [
+        "fraction",
+        "prob"
+    ],
+    "BASECALL_HEATMAP_REF_MODE": "auto",
+    "BASECALL_HEATMAP_REF_COLUMN": "reference_base",
+    "BASECALL_HEATMAP_CLASSES": [
+        "consensus"
+    ],
+    "BASECALL_HEATMAP_ALPHABET": "ACGTX",
+    "BASECALL_HEATMAP_TARGET_BARCODES": [
+        "consensus"
+    ],
+    "BASECALL_HEATMAP_FLIP": false,
+    "BASECALL_HEATMAP_LABEL_MAP": {
+        "consensus": "Consensus"
+    },
+    "BASECALL_HEATMAP_FILTER_LABEL": "auto_from_consensus",
+    "BASECALL_HEATMAP_VMAX_MODES": [
+        "auto"
+    ],
+    "BASECALL_HEATMAP_COLOR_SCHEME": "gold",
+    "BASECALL_HEATMAP_MAXIMA_BORDER_COLOR": "#d3d3d3",
+    "BASECALL_HEATMAP_CBAR_LABELSIZE": 16,
+    "ENFORCE_GLOBAL_CONSTRAINTS": true,
+    "GLOBAL_X_SPACING": 3,
+    "GLOBAL_X_WINDOW": 5,
+    "ENABLE_FILTER_READS_BY_POSITION_CALL": false,
+    "FILTER_POSITIONS": [
+        [
+            5,
+            3
+        ],
+        [
+            24,
+            3
+        ]
+    ],
+    "SHOW_X_CONFIDENCE_RATIO": true,
+    "MIN_X_CONFIDENCE": 0.7,
+    "CONFIDENCE_THRESHOLD": 0.9,
+    "ADAPTIVE_THRESHOLD_PERCENTILE": 0.1,
+    "chunk_storage": null,
+    "chunk_index_filter_substring": "merged",
+    "refiner_kmer_model": "kmers/9mer_10.4.1.csv",
+    "kmer_table_path": "kmers/9mer_10.4.1.csv",
+    "refiner_chunk_data": "PZn_full_randomer_chunks/Zn_ext_lib_5000-5499_full_randomer_chunks.npz",
+    "refiner_half_bandwidth": 20,
+    "refiner_dev_weight": 0.1,
+    "refine_min_valid_levels": 2,
+    "refine_plot_predicted_signal": true,
+    "refiner_enable_debug": true,
+    "refiner_read_idx": 1,
+    "error_type": "std_error",
+    "ID_list": [
+        "9fd0-3c93-67d4-5950"
+    ],
+    "fasta_dir": "fasta_files",
+    "training_shuffle": true,
+    "xna_classes": [
+        "B"
+    ]
+}
