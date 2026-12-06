@@ -31,14 +31,11 @@ standard_base_pairs = ['AT','GC', 'NN']
 standard_bases = np.concatenate(list(list(i) for i in standard_base_pairs))
 
 #Alternative basepairs written in 'purine pyrimidine' order
-# Select only one P-containing chemistry mapping at a time:
-#   'DP' — Ds/Diol-Px pair; P represents Diol-Px (Pxd).
-#   'PZ' — P/Zn pair; P represents P and Z represents Zn.
-# xna_base_pairs = ['BS', 'PZ', 'JV', 'XK']
-xna_base_pairs = ['DP','BS','JV','XK']
+# Same as lib/bh_xna.py: B:S, P:Z, D:X (Diol-Px is X)
+xna_base_pairs = ['BS','PZ','DX']
 
 #Specify canonical base substitution desired for xFASTA generation here
-confounding_pairs = ['DN', 'BN', 'SN', 'PN', 'ZN', 'JC', 'VG', 'XA', 'KG']
+confounding_pairs = ['DN', 'BN', 'SN', 'PN', 'ZN', 'XN']
 
 #If XNAs are given different standard base substitutions, set them up as seperate (e.g, ['P','Z'])
 xna_segmentation_model_sets = ['D','B','S','P', 'Z','JV','X', 'K', 'QW','ER']

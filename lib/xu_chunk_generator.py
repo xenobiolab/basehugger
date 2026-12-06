@@ -40,8 +40,7 @@ mod_base = 'P'
 can_base = 'N' 
 
 #Alternative basepairs written in 'purine pyrimidine' order
-#xna_base_pairs = ['BS','PZ','JV','XK']
-xna_base_pairs = ['DP','BS','JV','XK']
+xna_base_pairs = ['BS','PZ','DX']
 
 #Max number of reads to basecall using Dorado. If '', basecalls all the data
 max_reads = '' 
