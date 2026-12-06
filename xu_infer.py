@@ -1,12 +1,7 @@
 """
 xu_infer.py 
-
-Change Log: 
-[25-01-27] - implenting calls to xr_realign and xr_focus_position 
-
-
-To do: 
-- allow for direct model file pathway (useful incase outputs need to be moved. currently outputted metatadata from xu_train forces 'output_working_directory' to be constant across training and inference
+Written by: J Sumabat, J Marchand
+Updated: 12/6/2026y'
 """
 import numpy as np
 import torch
