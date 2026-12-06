@@ -1,7 +1,7 @@
 """
 xu_train.py
-
-Standard Basehugger training script using the Train-then-Validate training loop.
+Description: 
+Standard basehugger training script using the Train-then-Validate training loop.
 
 This script supports:
 - Automatic class weight computation for imbalanced datasets
@@ -34,6 +34,9 @@ T-then-V Epoch Structure:
 Intended Use:
 - Training basecall modification detection models (2-class or 5-class) for XNA/DNA data
 - Integration into XU sequencing pipelines for aptamer discovery or general XNA basecalling
+
+Written by: J Sumabat, J Marchand
+Updated: 12/6/2026
 """
 
 import numpy as np
