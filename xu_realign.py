@@ -1,18 +1,9 @@
 ########################################################################
 ########################################################################
 """
-xr_realign.py 
-
-Title: Unpublished work
-
-xr_realign.py performs filtering on reads based on the most common range 
-of bases analyzed and normalizes the positions to that range
-
-To do: add more print statements
-
-By: J. Sumabat, G. Loia, J. A. Marchand
-
-Updated: 08/22/24
+xu_realign.py
+Written by: J Sumabat, J Marchand
+Updated: 12/6/2026
 """
 ########################################################################
 ########################################################################
