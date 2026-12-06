@@ -15,6 +15,9 @@ are copied unchanged. The input file is never modified.
 Usage:
   python lib/misc_tools/xu_relabel_multi_ub_chunks.py IN.npz OUT.npz
   python lib/misc_tools/xu_relabel_multi_ub_chunks.py IN.npz OUT.npz --compare REFERENCE.npz
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 import argparse
 import os

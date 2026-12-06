@@ -1,3 +1,12 @@
+"""
+xu_batch_logging.py
+
+Per-batch training diagnostic logging utilities (writes `batch_log.tsv`).
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
+"""
+
 import torch
 import os
 from sklearn.metrics import confusion_matrix

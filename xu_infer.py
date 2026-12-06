@@ -1,7 +1,19 @@
 """
-xu_infer.py 
-Written by: J Sumabat, J Marchand
-Updated: 12/6/2026y'
+xu_infer.py
+
+Runs model inference on prepared chunk files using a trained Basehugger
+checkpoint, computes evaluation metrics/plots, and writes per-read prediction
+TSVs.
+
+Key CLI arguments (also configurable via `xu_hyperparams.py`):
+- `--input-chunks`: One or more input chunk files/directories
+- `--model`: Path to the trained model checkpoint (`.pt`)
+- `--output-dir` / `--run-id`: Output directory and optional run identifier
+- `--batch-size`, `--confidence-threshold`, `--num-workers`, `--torch-threads`
+- `--params` / `--params-override`: JSON string or file for parameter overrides
+
+By: J R. Sumabat, G. M. Loia, and J A. Marchand
+Updated: 12/6/2026
 """
 import numpy as np
 import torch

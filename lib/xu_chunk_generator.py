@@ -5,9 +5,8 @@ Runs necessary parts of chunk generation pipeline while appropriately labelling
 as modified or unmodified using Remora. Effectively Xemora Basecall prior to 
 Remora validate and data analysis 
 
-WIP 
-
-to do: generate file names based on various inputted parameters (Kmer context, bases, etc)
+By: J. R. Sumabat, G. M. Loia
+Updated: 12/6/26
 """
 
 import os

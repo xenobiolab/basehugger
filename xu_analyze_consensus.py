@@ -31,6 +31,9 @@ Typical Workflow:
 3. Set pipeline behavior flags (e.g., `PAIR_CHUNKS_TO_BAM`)
 4. Run this script directly:
        python xu_analyze_consensus.py
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/2026
 """
 
 import subprocess

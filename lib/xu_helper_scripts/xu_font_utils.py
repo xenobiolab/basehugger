@@ -1,3 +1,12 @@
+"""
+xu_font_utils.py
+
+Configures editable Arial fonts (Type 42 PDF/SVG embedding) for matplotlib plots.
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
+"""
+
 import os
 import urllib.request
 import matplotlib

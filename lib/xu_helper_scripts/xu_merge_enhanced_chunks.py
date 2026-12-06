@@ -18,6 +18,9 @@ Features:
     - Proper error handling and validation
     - Progress reporting
     - Preserves all chunk data structure
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 
 import numpy as np

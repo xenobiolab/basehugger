@@ -1,6 +1,18 @@
 """
 xu_inspect_per-read_basecalls.py
-Written by: J Sumabat, J Marchand
+
+Generates consensus-level metrics by aggregating position-normalized per-read
+basecall results across sampled reads, writes a summary TSV, and optionally
+produces X-fraction, chromatogram, and basecall-fraction heatmap plots.
+
+CLI arguments:
+- `-i` / `--input`: Path to input normalized per-read TSV file (required)
+- `-o` / `--output_dir`: Output path for the consensus TSV file (required)
+- `-num_reads`: Number of random reads to analyze (default: 200)
+- `--confidence_threshold`, `--adaptive_threshold_percentile`
+- `--params` / `--params-override`: JSON string or file for parameter overrides
+
+By: J R. Sumabat, G. M. Loia, and J. A. Marchand
 Updated: 12/6/2026
 """
 

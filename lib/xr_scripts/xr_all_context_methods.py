@@ -1,38 +1,17 @@
 ########################################################################
 """
-xr_all_context_functions.py 
+xr_all_context_methods.py
 
-Title: Unpublished work
+Shared functions for Basehugger/Xemora chunk preparation and basecalling
+pipelines (FASTA/xFASTA handling, POD5 merging, Dorado basecalling, minimap2
+alignment, BED generation, and Remora chunk extraction).
 
-By: H. Kawabe, N. Kaplan, J. Sumabat, J. A. Marchand
+Note: The reference file need not be in the same format used for basecalling
+(an unmasked reference file can be used, as its goal is to suggest modification
+positions).
 
-Updated: 5/29/24
-
-xr_all_context_methods.py contains the shared functions for xr_train_all.py &
-xr_basecall_all.py. This allows for changes in the functions to apply to both 
-scripts (do not need to copy paste changes). 
-
-
-Note - Reference file need not be the same format for basecalling. 
-In fact, you can use an unmasked reference file. 
-Goal of a reference file is to just suggest position of modification. 
-
-
-Change log: 
-- 5/29: find_xna_positions function was changed to remove reads where XNA position wasn't found. Number of reads removed is now a print statement 
-- 5/7: in 'generate_bed_file', added chunk range and shifts as inputs, instead of calling global variables 
-- 5/7: added reference directory as an input into function 
--Removed calculation of purine/pyrimidine labels. Labels are never used downstream. Not needed. 
-    labels also hardcode structural information that is not necessarily relevant 
--Changed variable name "basecall" to "raw_basecall" 
--Changed other variable name "basecall" to "regenerate basecall"
--Fixed pod5 files not overwriting, resulting in odd behavior if you re run analysis
--Fixed chunk files not overwriting, resulting in odd behavior if you re run analysis
--Added print output to terminal 
--Added chunk position ranges
--Added chunk position shifts 
--Moved execution of pod5 merging/fast5 conversion to merge_convert_reads function, rather than merge_pod_command (deprecated)
--Added versbose output flag 
+By: J. R. Sumabat, G. M. Loia, H. Kawabe, and J. A. Marchand
+Updated: 12/6/26
 """
 ########################################################################
 ########################Imports####################################

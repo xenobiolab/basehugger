@@ -34,7 +34,8 @@ Filter settings (filter_randomer, padding, max_deletions, max_insertions) are be
 Output: WORK_DIR/chunks/basecall_anchor/mod/<UB>/<WORK_DIR name>_<UB>_bc_anchor_chunks.npz
 Canonical chunks for the same training set: xu_can_chunk_all_batch_basecall_anchor.py.
 
-By: J. Sumabat, J. A. Marchand
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 
 ########################################################################

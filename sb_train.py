@@ -1,41 +1,25 @@
 """
 sb_train.py
 
-Train and evaluate deep learning models for base modification or classification tasks using nanopore sequencing data.
+Standard basehugger training script using a Train-then-Validate epoch loop:
+all training shards are processed before all validation shards, using stable
+per-shard train/val splits (`chunk_splits`) to prevent data leakage.
 
-This script supports:
-- Automatic class weight computation for imbalanced datasets
-- High-confidence prediction filtering (e.g., confidence-based loss weighting)
-- Adaptive loss weighting based on per-class performance gaps
-- Gradient clipping and rolling median absolute deviation (MAD) stabilization
-- Internal and external validation support with detailed metrics and plots
-- Cosine annealing learning rate scheduler (Remora-style)
-- Saving of training metadata and model checkpoints
-- Optional layer freezing for fine-tuning from pretrained checkpoints
+Key features:
+- Disk-streaming (`memory_efficient_training`), automatic class weights, and
+  optional layer freezing for fine-tuning
+- Cosine annealing LR scheduler, gradient clipping, and rolling MAD stabilization
+- Internal/external validation with per-class metrics, plots, and per-read outputs
+- Configured via `sb_hyperparams.py` with dynamic CLI overrides and `config.json`
+  snapshotting
 
-Key Features:
-- Modular dataset loading via `ModelDataset`
-- Masking and augmentation support (noise injection, sequence masking)
-- Per-read prediction output for downstream analysis
-- Configurable from `sb_hyperparams.py`, enabling flexible experiment control
+CLI arguments:
+- `--params-override`: JSON file containing parameter overrides
+- `--params`: JSON-formatted parameter dictionary to override any parameter
+- `--output-dir`: Override `output_working_directory`
+- `--run-id`: Run ID to use (auto-generated if omitted)
 
-T-then-V Epoch Structure:
-  Unlike the legacy loop which interleaved training and validation per shard:
-    [shard A: train → val] → [shard B: train → val] → ...
-  This script separates all training from all validation within each epoch:
-    Training pass:   [shard A: load → train → unload] → [shard B: load → train → unload] → ...
-    Validation pass: [shard A: load → val   → unload] → [shard B: load → val   → unload] → ...
-  Per-shard train/val read assignments are still pre-computed once and held stable
-  across epochs (via chunk_splits), so reloading a shard for validation yields the
-  exact same val-assigned reads with no data leakage.
-
-To run:
-    Set experiment-specific hyperparameters and paths in `sb_hyperparams.py`, then execute:
-        python sb_train.py
-
-Dependencies:
-    - PyTorch, NumPy, scikit-learn, matplotlib, seaborn
-    - tqdm, pandas, and a user-defined model interface in `sb_infer.py`
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
 """
 
 import numpy as np

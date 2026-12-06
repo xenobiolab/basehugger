@@ -7,7 +7,8 @@ never edit ``xna_base_pairs`` by hand. Every XNA has its own FASTA letter.
 Chunk files made before Diol-Px was given the letter X record it as P; inference
 accepts those (see LEGACY_LETTERS).
 
-By: J. Sumabat, J. A. Marchand
+By: J. R. Sumabat
+Updated: 12/6/26
 """
 
 # name: (FASTA letter, partner name)

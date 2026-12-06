@@ -9,7 +9,8 @@ Inference (and optional consensus) for ``basehugger.py inference``.
     2. If BAM file(s) are given: run_consensus() from xu_analyze_consensus.py
        (BAM pairing -> position normalization -> consensus tables)
 
-By: J. Sumabat, J. A. Marchand
+By: J. R. Sumabat
+Updated: 12/6/26
 """
 
 import glob

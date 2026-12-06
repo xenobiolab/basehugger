@@ -7,6 +7,9 @@ PDF/SVG written so text remains editable in Illustrator.
 Required: pass each input file with its own flag (--canonical-pod5, --canonical-bam,
 --modified-pod5, --modified-bam, --bed). Kmer table: set KMER_MODEL_PATH below, or
 --remora-model, or REMORA_MODEL env.
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 
 import os

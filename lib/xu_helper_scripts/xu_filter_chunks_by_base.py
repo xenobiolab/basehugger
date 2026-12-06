@@ -16,6 +16,9 @@ Usage:
 
 Install:
   pip install alive-progress
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 
 import argparse, os, sys, math, time

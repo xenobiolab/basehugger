@@ -1,5 +1,18 @@
 #!/usr/bin/env python3
-"""Run Dorado basecalling on a POD5 file or directory and write a BAM."""
+"""
+dorado_basecall.py
+
+Run Dorado basecalling on a POD5 file or directory and write a BAM.
+
+CLI arguments:
+- `input`: POD5 file or directory (positional)
+- `output`: Output BAM path (positional)
+- `--device`, `--max-reads`, `--read-ids`, `--recursive`, `--trim`,
+  `--no-emit-moves`, `--overwrite`
+
+By: J. R. Sumabat, G. M. Loia
+Updated: 12/6/26
+"""
 
 from __future__ import annotations
 

@@ -1,13 +1,14 @@
 ########################################################################
 ########################################################################
 """
-xm_fasta2x_rc.py 
+xr_fasta2x_rc.py
 
-Title: Unpublished work
+Converts FASTA sequences containing XNA bases into xFASTA format (replacing
+XNA bases with canonical/N placeholders and recording positions in `XPOS[...]`
+headers) and handles XNA reverse-complement pairing.
 
-By: H. Kawabe, N. Kaplan, J. A. Marchand
-
-Updated: 3/2/23
+By: J. R. Sumabat, G. M. Loia, H. Kawabe, N. Kaplan, and J. A. Marchand
+Updated: 12/6/26
 """
 ########################################################################
 ########################################################################

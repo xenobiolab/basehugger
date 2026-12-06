@@ -15,7 +15,8 @@ Python 3 before the conda environment exists.
     python3 basehugger.py setup --use-dorado ~/dorado-0.8.0-linux-x64/bin/dorado
     python3 basehugger.py setup --check
 
-By: J. Sumabat, J. A. Marchand
+By: J. R. Sumabat
+Updated: 12/6/26
 """
 
 import os

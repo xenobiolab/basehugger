@@ -1,11 +1,13 @@
 """
+xu_bam_per-read_pair.py
 Basehugger alignment correction script
 
-This script adds alignment metadata to per-read Remora output, and adjusts
+This script adds alignment metadata to per-read inference outputs, and adjusts
 the analyzed position (`read_focus_base`) using soft clipping and reference
 start position. Optionally filters out reads containing indels.
 
-This script pairs bam info to the per-read results. 
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/2026
 """
 
 # imports 

@@ -13,6 +13,9 @@ Usage:
     
     # Use custom strategy
     freeze_layers(model, {'freeze_groups': ['signal_pathway', 'classification_head']}, verbose=True)
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 
 import torch

@@ -2,6 +2,9 @@
 xu_run_id_utils.py
 
 Utilities for managing run_id generation and path construction across Basehugger scripts.
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 
 import uuid

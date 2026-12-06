@@ -1,4 +1,6 @@
 """
+sb_data_augment.py
+
 Resolve Dorado-input corruption kwargs for CTC ModelDataset from hyperparameter mappings.
 
 Naming convention (binary chunk label):
@@ -6,6 +8,9 @@ Naming convention (binary chunk label):
   - xna  = label == 1  (modified / X at focus in target)
 
 Non-focus = all full-context Dorado positions except the signal-center (focus) index.
+
+By: J. R. Sumabat, G. M. Loia
+Updated: 12/6/26
 """
 
 

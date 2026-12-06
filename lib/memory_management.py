@@ -13,6 +13,9 @@ Shared functions (pipeline-agnostic):
 Pipeline-specific DataLoader builders:
   - prep_chunk_group        -- Xu / Transformer pipeline (CE loss, 5-class)
   - prep_chunk_group_ctc    -- Seabream / CTC-LSTM pipeline (CTC + focus head)
+
+By: J. R. Sumabat, G. M. Loia
+Updated: 12/6/26
 """
 
 import os

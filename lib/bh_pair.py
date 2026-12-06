@@ -11,7 +11,8 @@ the UB pair (e.g. B-Sn) or one of the four Watson-Crick pairs.
 
 The maths is in lib/xu_helper_scripts/xu_pairwise_likelihood_consensus.py.
 
-By: J. Sumabat, J. A. Marchand
+By: J. R. Sumabat
+Updated: 12/6/26
 """
 
 import glob

@@ -4,6 +4,9 @@ xu_plot_training_features.py
 
 Extracts training features from chunk files and creates plots and CSV exports.
 Extracts raw signal, expected signal, signal difference, kmer sequences, and encoded kmers.
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 
 import numpy as np

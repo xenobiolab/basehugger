@@ -1,3 +1,12 @@
+"""
+simple_chunk_gen.py
+
+Configuration and helper script for standalone Remora chunk generation.
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
+"""
+
 import os
 import sys
 import pysam

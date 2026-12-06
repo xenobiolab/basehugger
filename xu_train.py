@@ -1,41 +1,25 @@
 """
 xu_train.py
-Description: 
-Standard basehugger training script using the Train-then-Validate training loop.
 
-This script supports:
-- Automatic class weight computation for imbalanced datasets
-- Gradient clipping and rolling median absolute deviation (MAD) stabilization
-- Internal and external validation support with detailed metrics and plots
-- Cosine annealing learning rate scheduler (Remora-style)
-- Saving of training metadata and model checkpoints
-- Optional layer freezing for fine-tuning from pretrained checkpoints
-- Per-class accuracy and F1 tracking every epoch
+Standard basehugger training script using a Train-then-Validate epoch loop:
+all training shards are processed before all validation shards, using stable
+per-shard train/val splits (`chunk_splits`) to prevent data leakage.
 
-Key Features:
-- Memory-efficient disk-streaming for massive chunk files (`memory_efficient_training`)
-- Stable per-chunk train/val splits (no data leakage across epochs)
-- Modular dataset loading via `ModelDataset`
-- Config snapshotting (`config.json`) saved at run start
-- Masking and augmentation support (noise injection, sequence masking)
-- Per-read prediction output for downstream analysis
-- Configurable from `xu_hyperparams.py` (with dynamic CLI overrides)
+Key features:
+- Disk-streaming (`memory_efficient_training`), automatic class weights, and
+  optional layer freezing for fine-tuning
+- Cosine annealing LR scheduler, gradient clipping, and rolling MAD stabilization
+- Internal/external validation with per-class metrics, plots, and per-read outputs
+- Configured via `xu_hyperparams.py` with dynamic CLI overrides and `config.json`
+  snapshotting
 
-T-then-V Epoch Structure:
-  Unlike xu_train.py which interleaves training and validation per shard:
-    [shard A: train → val] → [shard B: train → val] → ...
-  This script separates all training from all validation within each epoch:
-    Training pass:   [shard A: load → train → unload] → [shard B: load → train → unload] → ...
-    Validation pass: [shard A: load → val   → unload] → [shard B: load → val   → unload] → ...
-  Per-shard train/val read assignments are still pre-computed once and held stable
-  across epochs (via chunk_splits), so reloading a shard for validation yields the
-  exact same val-assigned reads with no data leakage.
+CLI arguments:
+- `--params-override`: JSON file containing parameter overrides
+- `--params`: JSON-formatted parameter dictionary to override any parameter
+- `--output-dir`: Override `output_working_directory`
+- `--run-id`: Run ID to use (auto-generated if omitted)
 
-Intended Use:
-- Training basecall modification detection models (2-class or 5-class) for XNA/DNA data
-- Integration into XU sequencing pipelines for aptamer discovery or general XNA basecalling
-
-Written by: J Sumabat, J Marchand
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
 Updated: 12/6/2026
 """
 

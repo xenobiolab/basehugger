@@ -22,6 +22,9 @@ Workflow:
 
 4. Sort the self-aligned BAM and index it.
 
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
+
 Usage:
     python xu_self_align_bam.py --bam input.bam
 """

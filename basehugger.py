@@ -12,7 +12,7 @@ Command-line entry point for the core Basehugger workflows:
 
 See ``python basehugger.py <command> -h`` for options.
 
-By: J. Sumabat, J. A. Marchand
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
 """
 ########################################################################
 ########################################################################

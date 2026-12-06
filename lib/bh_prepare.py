@@ -30,7 +30,8 @@ A/C/G/T/N or an existing letter). Models are UB-agnostic (class 4), so nothing
 else changes; pass -x to inference for models whose config.json has no
 "xna_classes".
 
-By: J. Sumabat, J. A. Marchand
+By: J. R. Sumabat
+Updated: 12/6/26
 """
 
 import os

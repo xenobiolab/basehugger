@@ -2,10 +2,10 @@
 xu_hyperparams.py
 
 Description: 
-Settings for xu_train.py and xu_infer.py (LSTM and transformer models).
+Parameters for xu_train.py and xu_infer.py (LSTM and transformer models).
 Will override any value per run with --params '{...}' or --params-override config.json.
 
-Written by: J Sumabat, J Marchand
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
 Updated: 12/6/2026
 """
 

@@ -1,7 +1,20 @@
 
 """
 xu_realign.py
-Written by: J Sumabat, J Marchand
+
+Filters per-read basecall TSV data to valid reads, splits class probabilities
+into per-class columns, normalizes read_focus_base positions (using common_range
+or per_read_fixed mode), and writes the normalized per-read TSV.
+
+CLI arguments:
+- `input_file`: Path to input per-read TSV file (positional)
+- `output_file`: Path to output normalized TSV file (positional)
+- `bed_file`: Optional BED file defining the focus interval (positional)
+- `--normalization-mode`: `common_range` (default) or `per_read_fixed`
+- `--expected-position-count`, `--position-origin`, `--expected-x-position`,
+  `--x-class-index`, `--skip-x-anchor-validation` (for `per_read_fixed` mode)
+
+By: J R. Sumabat, G. M. Loia, and J. A. Marchand
 Updated: 12/6/2026
 """
 

@@ -16,6 +16,9 @@ Or provide IDs inline (comma-separated):
 
 The script detects per-read arrays by matching their first dimension to the length of 'read_ids'.
 Non per-read arrays/metadata are copied as-is.
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 
 import argparse

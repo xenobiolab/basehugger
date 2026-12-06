@@ -48,6 +48,9 @@ implemented via NumPy (np.log).
 
 All joint likelihood, odds, and posterior calculations are performed in ln-space
 via logsumexp and sigmoid to guarantee absolute numerical stability without floating-point underflow.
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 
 import os

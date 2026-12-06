@@ -1,8 +1,16 @@
 """
-xu_bed_gen.py 
+xu_bed_gen.py
 
-Generates BED files for basehugger chunk generation
+Generates BED files for basehugger chunk generation.
 
+CLI arguments:
+- `--fasta` / `-f`: Input FASTA file
+- `--output` / `-o`: Output BED file
+- `--range` / `-r`: Window range around target position
+- `--shift`: Optional position shift
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 
 import argparse

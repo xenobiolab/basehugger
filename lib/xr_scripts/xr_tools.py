@@ -2,13 +2,13 @@
 ########################################################################
 ########################################################################
 """
-xr_tools.py 
+xr_tools.py
 
-Title: Unpublished work
+Shared helper utilities for xFASTA header parsing, XNA base reverse-complement
+lookup, and BAM/FASTA validation.
 
-By: H. Kawabe, N. Kaplan, J. Sumabat, J. A. Marchand
-
-Updated: 11/28/23
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 ########################################################################
 ########################################################################

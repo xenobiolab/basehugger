@@ -1,3 +1,12 @@
+"""
+xu_config_generation.py
+
+Saves a clean, deduplicated `config.json` snapshot of active hyperparameters.
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
+"""
+
 import os
 import json
 import shutil

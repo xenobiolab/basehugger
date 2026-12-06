@@ -13,6 +13,9 @@ Publication style: Arial (Type 42, editable in Illustrator), 6.0 pt tick labels,
 6.5 pt axis titles, 0.8 pt closed spines drawn in front of the data, outward ticks,
 one colour per UB chemistry, and the reference sequence above each plot with the UB
 in bold purple. Positions are 0-based normalized positions.
+
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/26
 """
 
 import os

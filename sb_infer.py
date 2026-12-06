@@ -1,12 +1,19 @@
 """
-xu_infer.py 
+sb_infer.py
 
-Change Log: 
-[25-01-27] - implenting calls to xr_realign and xr_focus_position 
+Runs model inference on prepared chunk files using a trained Basehugger
+checkpoint, computes evaluation metrics/plots, and writes per-read prediction
+TSVs.
 
+Key CLI arguments (also configurable via `sb_hyperparams.py`):
+- `--input-chunks`: One or more input chunk files/directories
+- `--model`: Path to the trained model checkpoint (`.pt`)
+- `--output-dir` / `--run-id`: Output directory and optional run identifier
+- `--batch-size`, `--confidence-threshold`
+- `--params` / `--params-override`: JSON string or file for parameter overrides
 
-To do: 
-- allow for direct model file pathway (useful incase outputs need to be moved. currently outputted metatadata from xu_train forces 'output_working_directory' to be constant across training and inference
+By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
+Updated: 12/6/2026
 """
 import numpy as np
 import torch
