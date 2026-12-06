@@ -1,6 +1,6 @@
 # Basehugger
 
-Basehugger is a neural network training and analysis pipeline for nanopore sequencing of unnatural base pairs (UBPs). Using current signal and basecalled sequence as features, Basehugger can perform both per-read and consensus level calls for 5-letter alphabets. The unnatural bases (UBs) used for this work are listed below. This software has been tested on ONT R10.4.1 flow cells (Flongle, MinION, and PromethION). This project is under active development. 
+Basehugger is a neural network training and analysis pipeline for nanopore sequencing of unnatural base pairs (UBPs) or modified nucleic acids. Using current signal and basecalled sequence as features, Basehugger can perform both per-read and consensus level calls. The unnatural bases (UBs) used for this work are listed below. A scientific manuscript supporting this work will be available upon publication. Basehugger is modeled after ONT's Remora. This project is under active development. 
 
 | UB | Pairs with | FASTA letter |
 |---|---|---|
@@ -11,8 +11,8 @@ Basehugger is a neural network training and analysis pipeline for nanopore seque
 | Ds | Diol-Px | `D` |
 | Diol-Px | Ds | `X` |
 
-Basehugger is organized around `basehugger.py`, which runs preprocessing, inference and consensus
-analysis:
+Basehugger main handler, `basehugger.py`, can be used to run read preprocessing, read inference, and perform consensus
+analysis. 
 
 | Command | |
 |---|---|
@@ -35,14 +35,14 @@ bh_models/                 Published models
 models/                    Model architectures
 lib/                       Helper modules; lib/xu_helper_scripts/ has the training-library chunk scripts
 kmers/                     ONT 9-mer level table
-test_data/                 Tutorials
+test_data/                 Tutorials and test data
 basehugger-3-11.yml        Conda environment
 ```
 
 ## Installation
 
 Basehugger has been tested on Ubuntu 22.04.5 LTS (kernel 6.8), NVIDIA RTX 3060 (driver 550, CUDA 12.4), conda 24.5,
-Python 3.11, PyTorch 2.5.1 and Dorado 0.8.0. Requires
+Python 3.11, PyTorch 2.5.1 and Dorado 0.8.0. Quick install requires
 [conda](https://docs.conda.io/en/latest/miniconda.html).
 
 ```bash
@@ -55,13 +55,13 @@ python basehugger.py setup --check
 
 ## Tutorials
 
-| | | Time (GPU) |
+| Directory | Description | Time (GPU) |
 |---|---|---|
 | [`test_data/inference_example/`](test_data/inference_example/README.md) | `prepare`, `inference` and consensus on 100 reads with one B | ~2 min |
 | [`test_data/pair_example/`](test_data/pair_example/README.md) | `pair` of the B strand with 100 reads of its Sn strand | ~2 min |
 | [`test_data/training_example/`](test_data/training_example/README.md) | Training on 5,000 chunks | <1 min |
 
-Quickest check (no Dorado needed):
+Inference on prepared chunks:
 
 ```bash
 python basehugger.py inference \
@@ -85,7 +85,7 @@ python basehugger.py inference \
 
 `prepare` prints the `inference` command when it finishes. All commands take `-h`.
 
-### setup
+### basehugger setup
 
 | Option | Default | |
 |---|---|---|
@@ -97,7 +97,7 @@ python basehugger.py inference \
 | `--skip-env`, `--skip-dorado` | off | Skip a step |
 | `--check` | off | Report status only |
 
-### prepare
+### basehugger prepare
 
 Makes chunks for inference (for training chunks see [Training](#training)). Basecalls (Dorado),
 aligns (minimap2), keeps the reads of one strand, and extracts chunks for the UB ± `--range` bases. Write the UB in the reference with its FASTA letter
@@ -129,7 +129,7 @@ reference in a multi-record FASTA (named by reference); pass them all to `infere
 for each. Reruns reuse existing basecalls. Paths must not contain spaces. Only the six UBs above are
 accepted; `lib/bh_prepare.py` says how to add one.
 
-### inference
+### basehugger inference
 
 The model's UB and chunk context are read from its `config.json`; CTC models run through
 `sb_infer.py`.
@@ -165,13 +165,13 @@ probabilities), with the UB written as its letter (e.g. `B`) and named `<referen
 `strand_likelihood_consensus.tsv` gives the log odds and posterior of the UB (columns `*_X`) at each position; `consensus_results.tsv` has per-position base fractions and the
 majority-vote calls.
 
-### consensus
+### basehugger consensus
 
 ```bash
 python basehugger.py consensus -d results/<run_id>-i [--indel-filter-mode MODE] [--consensus-reads N] [--tables-only]
 ```
 
-### pair
+### basehugger pair
 
 Combines two inference runs, one per strand, with partner models (B/Sn, P/Zn, Ds/Diol-Px). Each
 position is called as the UB pair or one of the four Watson-Crick-Franklin pairs by joint likelihood.
@@ -193,8 +193,8 @@ UB pair).
 
 ## Models
 
-18 published models in `bh_models/<architecture>/<UB>_<architecture>_25M/`. All use a chunk
-context of `50 50` and k-mer context of `4 4`.
+Accompanying publication describes the develop of 18 basecalling models corresponding to 6 unnatural bases and 3 architectures. Models from publication can be found in `bh_models/<architecture>/<UB>_<architecture>_25M/`. All models were trained on a remora chunk
+context of `50 50` and k-mer context of `4 4`. Model benchmarks will be available in the accompanying publication. 
 
 | Folder | Architecture | Training script |
 |---|---|---|
@@ -223,7 +223,7 @@ Training chunks for the published models were made with
 
 ## xFASTA
 
-An xFASTA stores the UB position in the header and a placeholder base in the sequence:
+xFASTA format was previously developed to encode unnatural base information in a FASTA-friendly header. xFASTA stores the UB position in the header and a placeholder base in the sequence:
 
 ```fasta
 >reference_header
@@ -241,5 +241,5 @@ ATGGCAACAGGATGANAAGGACGTA
 
 ## Status
 
-Basehugger is under active development and intended for research use.
+Basehugger is under active development and intended for research use. Repository will be updated with accompanying manuscript as early as it becomes available. 
 
