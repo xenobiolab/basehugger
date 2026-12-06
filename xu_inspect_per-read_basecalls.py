@@ -1,11 +1,7 @@
 """
-To do 
-- evenatually move out all parameter variables 
-- make plot showing and saving optional (decide whether to pass this through terminal or keep in params file) 
-- TBD - move outplotting methods
-
-dropout/fixed = P(X) > confidence threshold / confident reads
-adaptive = P(X) in adaptive threshold / reads in adaptive threshold
+xu_inspect_per-read_basecalls.py
+Written by: J Sumabat, J Marchand
+Updated: 12/6/2026
 """
 
 
