@@ -29,7 +29,7 @@ python basehugger.py inference \
     -m bh_models/LSTM-FC/B_LSTM-FC_25M/best_model_checkpoint.pth --run-id example_B
 ```
 
-Expected consensus (`results/<run_id>-i/<dataset>/consensus_results/consensus.fasta`),
+Expected consensus (`results/<run_id>-i/<dataset>/consensus_results/consensus_likelihood.fasta`),
 with X at reference position 45:
 
 ```

@@ -356,13 +356,44 @@ def run_generate_read_consensus(normalized_files: List[str], consensus_reads = 2
         try:
             subprocess.run(cmd, shell=True, check=True)
             print(f"Success: Inspection completed for {os.path.basename(normalized_path)}")
+            write_fraction_fasta(normalized_path, out_dir)
         except subprocess.CalledProcessError as e:
             print(f"ERROR: Inspection failed for {os.path.basename(normalized_path)} with error code {e.returncode}")
 
         run_strand_likelihood(normalized_path, out_dir, consensus_reads)
 
 
-CONSENSUS_FASTA = 'consensus.fasta'
+CONSENSUS_FASTA = 'consensus_likelihood.fasta'
+FRACTION_FASTA = 'consensus_fraction.fasta'
+FRACTION_COLUMNS = ['fraction_A', 'fraction_C', 'fraction_G', 'fraction_T', 'fraction_X']
+
+
+def write_fraction_fasta(normalized_path: str, out_dir: str) -> None:
+    """
+    Majority-vote consensus: at each position, the base most reads are called as
+    (fraction_A..fraction_X in consensus_results.tsv). Unlike the likelihood consensus,
+    a position where reads carry a mix of standard bases (e.g. N in the reference) is
+    not pulled towards the UB. Ties go to the standard base (A, C, G, T before the UB);
+    positions with no reads are N. Same header as consensus_likelihood.fasta.
+    """
+    path = os.path.join(out_dir, 'consensus_results.tsv')
+    try:
+        table = pd.read_csv(path, sep='\t')
+    except (OSError, ValueError) as e:
+        print(f"WARNING: Fraction consensus skipped ({e})")
+        return
+    if table.empty or not set(FRACTION_COLUMNS + ['position']) <= set(table.columns):
+        print('WARNING: Fraction consensus skipped (no fraction columns in consensus_results.tsv)')
+        return
+
+    from lib.xu_helper_scripts import xu_consensus_plots as xcp
+    letter = xcp.ub_letter(xcp.ub_from_path(normalized_path))
+    fractions = table.sort_values('position')[FRACTION_COLUMNS].apply(pd.to_numeric, errors='coerce').fillna(0)
+    calls = fractions.idxmax(axis=1).str[-1]   # first maximum wins, so a tie goes to A/C/G/T
+    calls[fractions.sum(axis=1) == 0] = 'N'
+    sequence = ''.join(letter if call == 'X' else call for call in calls)
+    with open(os.path.join(out_dir, FRACTION_FASTA), 'w') as handle:
+        handle.write(f'>{reference_name(normalized_path)}_{letter}\n{sequence}\n')
 
 
 def reference_name(normalized_path: str) -> str:
@@ -377,7 +408,7 @@ def run_strand_likelihood(normalized_path: str, out_dir: str, consensus_reads: i
     """
     Single-strand likelihood consensus: for each position, multiply every read's model
     probabilities (summed in log space) and call the base with the highest likelihood.
-    Writes strand_likelihood_consensus.tsv, consensus.fasta (the UB written with its own
+    Writes strand_likelihood_consensus.tsv, consensus_likelihood.fasta (the UB written with its own
     letter, e.g. B; header: <reference>_<letter>) and a plot of the log odds and posterior of the UB.
     """
     from lib.xu_helper_scripts.xu_strand_likelihood_consensus import compute_strand_likelihood_consensus

@@ -151,7 +151,8 @@ results/<run_id>-i/<dataset>/
 ├── per-read_modifications_<dataset>_bam_paired_normalized.tsv
 ├── confusion_matrix_<dataset>.pdf                 against the reference labels
 └── consensus_results/
-    ├── consensus.fasta
+    ├── consensus_likelihood.fasta                likelihood consensus
+    ├── consensus_fraction.fasta                  majority-vote consensus
     ├── consensus_results.tsv
     ├── strand_likelihood_consensus.tsv
     ├── consensus_basecall_x_fraction.pdf         UB fraction + sequence logo
@@ -160,8 +161,10 @@ results/<run_id>-i/<dataset>/
     └── consensus_basecall_likelihood.pdf         log odds and posterior of the UB
 ```
 
-`consensus.fasta` holds the strand-likelihood consensus (argmax of the product of per-read
+`consensus_likelihood.fasta` holds the strand-likelihood consensus (argmax of the product of per-read
 probabilities), with the UB written as its letter (e.g. `B`) and named `<reference>_<letter>`.
+`consensus_fraction.fasta` calls the base most reads are called as; use it where the reference has
+mixed bases (e.g. `N`), which can inflate the UB likelihood.
 `strand_likelihood_consensus.tsv` gives the log odds and posterior of the UB (columns `*_X`) at each position; `consensus_results.tsv` has per-position base fractions and the
 majority-vote calls.
 
