@@ -31,8 +31,8 @@ try:
 except ImportError:
     filter_focus_indels = False  # Default to False if not defined
 
+#progress bar for pandas operations
 tqdm.pandas()
-
 
 def get_primary_alignments(bam_file):
     """

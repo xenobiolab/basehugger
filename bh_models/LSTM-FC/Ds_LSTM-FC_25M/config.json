@@ -71,10 +71,6 @@
     "learning_weight_decay": 0.0001,
     "learning_high_confidence_filter": false,
     "learning_adaptive_loss": false,
-    "adaptive_loss_overfitting_threshold": 0.1,
-    "adaptive_loss_underfitting_threshold": -0.05,
-    "adaptive_loss_weight_reduction_factor": 0.7,
-    "adaptive_loss_weight_increase_factor": 1.2,
     "cascade_prior_model": "bbaa-0cc8-7481-c024",
     "cascade_prior_checkpoint_type": "final",
     "cascade_feature_batch_size": 512,
@@ -146,7 +142,6 @@
         ]
     ],
     "SHOW_X_CONFIDENCE_RATIO": true,
-    "MIN_X_CONFIDENCE": 0.7,
     "CONFIDENCE_THRESHOLD": 0.9,
     "ADAPTIVE_THRESHOLD_PERCENTILE": 0.1,
     "chunk_storage": null,

@@ -419,7 +419,7 @@ def save_data(df, output_file):
     - None
     """
     df.to_csv(output_file, sep='\t', index=False)
-    print(f"Xemora [STATUS] - Position normalization complete - per-read results saved to {output_file}")
+    print(f"Basehugger [STATUS] - Position normalization complete - per-read results saved to {output_file}")
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="Normalize per-read focus positions.")

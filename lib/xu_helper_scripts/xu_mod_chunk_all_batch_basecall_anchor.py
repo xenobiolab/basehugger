@@ -11,24 +11,22 @@ Steps: reference -> xFASTA, POD5 batches, Dorado + minimap2, region filter (UB +
 bases fully aligned, no indels), strand/label filter, Remora chunks at the UB
 position(s) +- XEMORA_CHUNK_RANGE, then one merged chunk file.
 
-Run from the repo root with the bh-3.11 environment (Dorado from `basehugger.py setup`):
+Run from the repo root with the bh-3.11 environment (Dorado from `basehugger.py setup`)
+after setting the parameters in the Parameters section below:
 
-    XEMORA_WORKING_DIR=runs/B_train XEMORA_RAW_DIR=/data/B/pod5 \
-    XEMORA_REFERENCE_FASTA=B_ref.fa XEMORA_MOD_BASE=B \
-    XEMORA_REQUIRE_EXISTING_BASECALLS=0 \
     python lib/xu_helper_scripts/xu_mod_chunk_all_batch_basecall_anchor.py
 
-Settings (environment variables, or edit the Parameters section below):
-    XEMORA_WORKING_DIR        output folder; its name prefixes the chunk files
-    XEMORA_RAW_DIR            folder of .pod5 files
-    XEMORA_REFERENCE_FASTA    reference with the UB written as its letter (B, S, P, Z, D, X)
-    XEMORA_MOD_BASE           UB to label (letter); its partner's letter takes reverse-strand reads
-    XEMORA_CHUNK_RANGE        positions on each side of the UB (default 0: the UB only)
-    XEMORA_CHUNK_SHIFT        shift in read orientation (default 0)
-    XEMORA_TRAIN_STRAND       auto (default: from the reference), +, - or +-
-    XEMORA_REQUIRE_EXISTING_BASECALLS  1 (default) stops if a batch has no basecall BAM;
-                              set 0 for new data so Dorado runs
-    XEMORA_NUM_READS          read cap for quick tests (default: all)
+Key parameters (edit in the Parameters section below):
+    working_dir               output folder; its name prefixes the chunk files
+    xna_raw_dir               folder of .pod5 files
+    xna_ref_fasta             reference with the UB written as its letter (B, S, P, Z, D, X)
+    mod_base_train            UB to label (letter); its partner's letter takes reverse-strand reads
+    mod_chunk_range           positions on each side of the UB (default 0: the UB only)
+    mod_chunk_shift           shift in read orientation (default 0)
+    train_strand              'auto' (default: from the reference), '+', '-', or '+-'
+    require_existing_basecalls  True (default) stops if a batch has no basecall BAM;
+                              set False for new data so Dorado runs
+    num_reads                 read cap for quick tests (default '': all)
 Filter settings (filter_randomer, padding, max_deletions, max_insertions) are below.
 
 Output: WORK_DIR/chunks/basecall_anchor/mod/<UB>/<WORK_DIR name>_<UB>_bc_anchor_chunks.npz
@@ -96,21 +94,18 @@ pod_merge = 500
 reuse_existing_pod5_batches = True
 
 #Toggle basecalling
-regenerate_basecall = os.environ.get(
-    'XEMORA_REGENERATE_BASECALL', '0'
-).lower() in {'1', 'true', 'yes'}
+regenerate_basecall = False
 
 # Fail instead of accidentally running Dorado when processing archived
 # datasets. Set False only when missing basecalls should be generated.
-require_existing_basecalls = os.environ.get(
-    'XEMORA_REQUIRE_EXISTING_BASECALLS', '1'
-).lower() in {'1', 'true', 'yes'}
+require_existing_basecalls = True
 
+# Options: 'auto' (from reference), '+', '-', or '+-'
 # Strand to use for training based on alignment to the masked reference.
 # ``auto`` uses the requested label directly when it is present in xFASTA;
 # otherwise it extracts reverse alignments and applies the chemistry pair's
 # complement (for example D on the reference becomes X on reverse reads).
-train_strand = os.environ.get('XEMORA_TRAIN_STRAND', 'auto')
+train_strand = 'auto'
 
 #Filter bam file by randomer region preservation. Use for datasets that are enzymatically synthesized (default: False)
 filter_randomer = True
@@ -134,39 +129,39 @@ merge_chunk_dir = True
 merge_chunk_option = "bulk"
 
 #Modified base in Fasta sequence you wish to train model or use model to basecall
-mod_base_train = os.environ.get('XEMORA_MOD_BASE', 'B')
+mod_base_train = 'B'
 
 #Range of reference positions to extract around the shifted XNA focus.
 #The resulting BED interval contains 2 * mod_chunk_range + 1 positions.
-mod_chunk_range = int(os.environ.get('XEMORA_CHUNK_RANGE', '0'))
+mod_chunk_range = 0
 
 #Shift in read orientation: positive moves right on + reads and left on - reads.
-mod_chunk_shift = int(os.environ.get('XEMORA_CHUNK_SHIFT', '0'))
+mod_chunk_shift = 0
 
 # Optional read cap for smoke tests. Empty means use all retained reads.
-num_reads = os.environ.get('XEMORA_NUM_READS', '').strip()
+num_reads = ''
 
 #kmer table
 #kmer_table_path = 'models/remora/4mer_9.4.1.csv'
 kmer_table_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kmers', '9mer_10.4.1.csv')
 #kmer_table_path = 'models/remora/9mer_10.4.1.csv'
 
-# Inputs: set here or with the XEMORA_* environment variables
-working_dir = os.environ.get('XEMORA_WORKING_DIR', '/path/to/working_dir')
-xna_raw_dir = os.environ.get('XEMORA_RAW_DIR', '/path/to/xna_pod5')
-xna_ref_fasta = os.environ.get('XEMORA_REFERENCE_FASTA', '/path/to/xna_reference.fa')
+# Inputs
+working_dir = '/path/to/working_dir'
+xna_raw_dir = '/path/to/xna_pod5'
+xna_ref_fasta = '/path/to/xna_reference.fa'
 ############################################################
 #####################Run ##################################
 
 #Step 0 - Initialize
-print('Xemora [Status] - Initializing Xemora...')
+print('Basehugger [Status] - Initializing Basehugger...')
 
 #Generate directories
 working_dir = check_make_dir(working_dir)
 chunk_prefix = os.path.basename(os.path.normpath(working_dir))
 ref_dir = check_make_dir(os.path.join(working_dir,'references'))
 chunk_dir = check_make_dir(os.path.join(working_dir,'chunks'))
-chunk_output_subdir = os.environ.get('XEMORA_CHUNK_OUTPUT_SUBDIR', 'basecall_anchor')
+chunk_output_subdir = 'basecall_anchor'
 basecall_anchor_chunk_dir = check_make_dir(os.path.join(chunk_dir, chunk_output_subdir))
 mod_dir = check_make_dir(os.path.join(working_dir,'modified'))
 mod_pod_dir = check_make_dir(os.path.join(mod_dir,'pod5'))
@@ -215,7 +210,7 @@ def batch_file_processing(
 
         #Filter strands by preserved randomer region
     if filter_randomer:
-        print('Xemora [STATUS] - filtering for full training region')
+        print('Basehugger [STATUS] - filtering for full training region')
         mod_aligned_path = filter_reads_by_region(
             mod_aligned_path,
             single_bam_dir,
@@ -227,11 +222,11 @@ def batch_file_processing(
             samtools_threads=samtools_threads,
         )
     else:
-        print('Xemora [STATUS] - Not filtering reads by randomer region')
+        print('Basehugger [STATUS] - Not filtering reads by randomer region')
 
     # Validate the selected chemistry before filtering reference labels.
     if mod_base_train not in ''.join(xna_base_pairs):
-        print('Xemora [ERROR] - Unrecognized XNA found; check this script\'s "xna_base_pairs" and "mod_base_train". Exiting...')
+        print('Basehugger [ERROR] - Unrecognized XNA found; check this script\'s "xna_base_pairs" and "mod_base_train". Exiting...')
         sys.exit()
 
     # Preserve the original reference alignment and mv tags. This applies
@@ -264,7 +259,7 @@ def batch_file_processing(
     if regenerate_chunks == True:
 
         #Chunk generation for modified chunks
-        print('Xemora [STATUS] - Generating chunks for modified base training.')
+        print('Basehugger [STATUS] - Generating chunks for modified base training.')
         mod_chunk_path = chunk_output_path or os.path.join(
             chunk_dir,
             f'{chunk_prefix}_{mod_base_train}_{pod_file}_bc_anchor_chunks.npz',
@@ -273,7 +268,7 @@ def batch_file_processing(
             try:
                 os.remove(mod_chunk_path)
             except:
-                print('Xemora [ERROR] - Failed to overwrite existing modified chunk file. Check permissions')
+                print('Basehugger [ERROR] - Failed to overwrite existing modified chunk file. Check permissions')
                 print('Exiting...')
                 sys.exit()
 
@@ -333,27 +328,27 @@ def main():
                     f'{sorted(reference_labels)} and complement is {complement_label}'
                 )
             print(
-                f'Xemora [STATUS] - Auto-selected {train_strand} strand for '
+                f'Basehugger [STATUS] - Auto-selected {train_strand} strand for '
                 f'{mod_base_train} from reference labels {sorted(reference_labels)}'
             )
     else:
-        print('Xemora [ERROR] - XNA Reference fasta file not found. Please check file exist or file path.')
+        print('Basehugger [ERROR] - XNA Reference fasta file not found. Please check file exist or file path.')
         sys.exit()
 
     if reuse_existing_pod5_batches:
         existing_pod5 = sorted(glob.glob(os.path.join(mod_pod_dir, '*.pod5')))
         if existing_pod5:
-            print(f'Xemora [STATUS] - Reusing {len(existing_pod5)} existing POD5 batches')
+            print(f'Basehugger [STATUS] - Reusing {len(existing_pod5)} existing POD5 batches')
         else:
             print(
-                'Xemora [STATUS] - No existing POD5 batches found; '
+                'Basehugger [STATUS] - No existing POD5 batches found; '
                 'building fresh batches from raw POD5 input'
             )
             xna_filetype = validate_read_directory(xna_raw_dir)
             process_reads(xna_raw_dir, xna_filetype, mod_pod_dir, pod_merge)
     else:
         # Copy or merge raw data according to pod_merge (1, 'all', or an integer).
-        print('Xemora [STATUS] - Identifying raw data input type')
+        print('Basehugger [STATUS] - Identifying raw data input type')
         xna_filetype = validate_read_directory(xna_raw_dir)
         process_reads(xna_raw_dir, xna_filetype, mod_pod_dir, pod_merge)
 
@@ -421,12 +416,12 @@ def main():
 
     # Validate merge_chunk_option
     if merge_chunk_option not in ["bulk", "iterative"]:
-        print("Xemora [ERROR] - Chunk merge method either not specified or incorrect, please verify merge_chunk_option is set to either 'bulk' or 'iterative'")
+        print("Basehugger [ERROR] - Chunk merge method either not specified or incorrect, please verify merge_chunk_option is set to either 'bulk' or 'iterative'")
         sys.exit(1)
 
     start_time = time.time()
     if merge_chunk_dir:
-        print('Xemora [STATUS] - Merging modifed chunk directory')
+        print('Basehugger [STATUS] - Merging modifed chunk directory')
 
         # A single batch is generated directly at the final output path, avoiding
         # a duplicate copy while leaving all pre-existing files untouched.
@@ -436,7 +431,7 @@ def main():
                     f'Single-batch chunk output was not generated: {final_merged_chunk}'
                 )
             print(
-                'Xemora [STATUS] - Single batch generated directly at',
+                'Basehugger [STATUS] - Single batch generated directly at',
                 final_merged_chunk,
             )
 
@@ -446,9 +441,9 @@ def main():
                 merge_cmd = merge_cmd_base + ' ' + ' '.join(f'--input-dataset {chunk_file} '+chunk_num+'_000' for chunk_file in chunk_files)
                 merge_cmd += ' --output-dataset ' + final_merged_chunk
                 os.system(merge_cmd)
-                print('Xemora [STATUS] - Merged chunk file generated at', final_merged_chunk)
+                print('Basehugger [STATUS] - Merged chunk file generated at', final_merged_chunk)
             else:
-                print("Xemora [STATUS] - Not enough chunk files to merge")
+                print("Basehugger [STATUS] - Not enough chunk files to merge")
 
         # Merge chunk files iteratively (2 files at a time)
         elif merge_chunk_option == "iterative":
@@ -470,9 +465,9 @@ def main():
                 # Rename the final merged chunk file
                 os.rename(merged_chunk_file, final_merged_chunk)
                 os.remove(initial_merged_chunk)
-                print('Xemora [STATUS] - Merged chunk file generated at', final_merged_chunk)
+                print('Basehugger [STATUS] - Merged chunk file generated at', final_merged_chunk)
             else:
-                print("Xemora [STATUS] - Not enough chunk files to merge")
+                print("Basehugger [STATUS] - Not enough chunk files to merge")
 
     end_time = time.time()
     print('Took', processing_finish_time - processing_start_time, 'to finish processing files')

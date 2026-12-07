@@ -38,7 +38,6 @@ def get_params_dict(module_name: str = 'xu_hyperparams') -> Dict[str, Any]:
     Returns:
         dict: Dictionary containing all parameters with variable names as keys
     """
-    import sys
     target_module = sys.modules[module_name]
     
     # Collect all variables that are:
@@ -63,7 +62,6 @@ def update_params_dict(updates: Dict[str, Any], module_name: str = 'xu_hyperpara
         updates (dict): Dictionary of parameter updates {param_name: new_value}
         module_name: Name of the module to update (default: 'xu_hyperparams')
     """
-    import sys
     target_module = sys.modules[module_name]
     
     for key, value in updates.items():

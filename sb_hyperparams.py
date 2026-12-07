@@ -76,9 +76,6 @@ subsample_seed = None
 #Generate a folder (relative) where training is logged. (example: 'results')
 output_working_directory = os.path.join(_bh_root, 'results')
 
-# If True, write experiment_tracking/ under each run (config.json, metrics.jsonl, environment.json)
-experiment_tracking_enabled = True
-
 # PyTorch model architecture
 model_file = os.path.join(_bh_root, 'models', 'CTC_LSTM.py')
 
@@ -222,12 +219,6 @@ model_ctc_focus_mutate_include_x_on_dna = False
 model_ctc_focus_curriculum_delay_epochs = 0
 model_ctc_focus_curriculum_ramp_epochs = 0
 
-# Deprecated aliases (xu_ctc_dataset_aug.resolve still reads these if *_dna/*_xna unset):
-# model_ctc_focus_mask_prob_unmod / model_ctc_focus_mask_prob_mod
-# model_ctc_focus_mutate_prob_unmod / model_ctc_focus_mutate_prob_mod
-# model_ctc_focus_mutate_include_x_unmod
-
-
 # MDLM-style non-focus corruption (optional). When False, non-focus mutate/mask use fixed
 # rates above (backward compatible). When True, each training sample draws t in [t_min,t_max]
 # and effective rates are base_rate * curriculum_scale * t (same t for mutate and mask).
@@ -309,19 +300,6 @@ learning_high_confidence_filter = False
 # Use adaptive loss weighting based on per-class performance gaps (Default = False).When enabled, automatically adjusts class weights to prevent overfitting/underfitting
 # Overrides learning_high_confidence_filter when both are enabled
 learning_adaptive_loss = False
-
-# Adaptive loss configuration parameters
-# Threshold for detecting overfitting (training >> validation accuracy gap)
-adaptive_loss_overfitting_threshold = 0.1
-
-# Threshold for detecting underfitting (validation >> training accuracy gap) 
-adaptive_loss_underfitting_threshold = -0.05
-
-# Factor to reduce weight when overfitting is detected (Default = 0.7, 30% reduction)
-adaptive_loss_weight_reduction_factor = 0.7
-
-# Factor to increase weight when underfitting is detected (Default = 1.2, 20% increase)
-adaptive_loss_weight_increase_factor = 1.2
 
 # ===== LEARNING WEIGHTS =====
 

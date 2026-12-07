@@ -2,7 +2,7 @@
 xu_chunk_generator.py 
 
 Runs necessary parts of chunk generation pipeline while appropriately labelling 
-as modified or unmodified using Remora. Effectively Xemora Basecall prior to 
+as modified or unmodified using Remora. Effectively Basehugger Basecall prior to 
 Remora validate and data analysis 
 
 By: J. R. Sumabat, G. M. Loia
@@ -129,7 +129,7 @@ def xfasta_conversion(fasta_file, ref_dir):
         os.system(cmd)
         return xfasta_filepath
     else: 
-        print('Xemora  [ERROR] - Reference fasta xna file not found. Please check if the file exists or verify the file path.')
+        print('Basehugger  [ERROR] - Reference fasta xna file not found. Please check if the file exists or verify the file path.')
         sys.exit()
 
 def validate_read_directory(raw_dir):
@@ -154,7 +154,7 @@ def validate_read_directory(raw_dir):
         uniques = list(set(ext_list))
         if (len(uniques) != 1):
             homogenous_files = False
-            print('Xemora [STATUS] - Passed reads directory not homogeneous. File types found: {}'.format(uniques))
+            print('Basehugger [STATUS] - Passed reads directory not homogeneous. File types found: {}'.format(uniques))
         else:
             filetype = uniques[0]
             
@@ -178,7 +178,7 @@ def cod5_to_fast5(fast5_input, pod_dir, overwrite_pod):
         cmd = 'pod5 convert fast5 --force-overwrite '+fast5_input+'/*.fast5 -o '+pod5_output
         os.system(cmd)
     else:
-        print('Xemora [STATUS] - Skipping FAST5 conversion')
+        print('Basehugger [STATUS] - Skipping FAST5 conversion')
     return pod5_output
 
 # Merge pod5 files
@@ -199,7 +199,7 @@ def pod5_merge(pod5_input, pod_dir, overwrite_pod):
         cmd = 'pod5 merge --force-overwrite '+ pod5_input+'/*.pod5 -o ' + merged_pod5
         os.system(cmd)
     else:
-        print('Xemora [STATUS]- Skipping POD5 merge')
+        print('Basehugger [STATUS]- Skipping POD5 merge')
     return merged_pod5
     
 def dorado_basecall(dorado_path, dorado_model, min_qscore, pod_dir, bam_directory, basecall_pod, max_reads, filter_readIDs):
@@ -224,7 +224,7 @@ def dorado_basecall(dorado_path, dorado_model, min_qscore, pod_dir, bam_director
     output_bam = os.path.join(bam_directory, 'bc.bam')
     
     if basecall_pod or not os.path.exists(output_bam):
-        print('Xemora [STATUS] Performing basecalling using Dorado')
+        print('Basehugger [STATUS] Performing basecalling using Dorado')
         #Base arguments
         dorado_args = f'--no-trim --emit-moves  {pod_dir}'
 
@@ -242,7 +242,7 @@ def dorado_basecall(dorado_path, dorado_model, min_qscore, pod_dir, bam_director
         return output_bam
         
     else:
-        print('Xemora [STATUS] - Skipping POD5 basecalling for modified bases.')
+        print('Basehugger [STATUS] - Skipping POD5 basecalling for modified bases.')
         return output_bam
 
 def minimap2_aligner(input_bam, xfasta_path, bam_directory):
@@ -286,7 +286,7 @@ def bed_gen(input_fasta, xna_base, sub_base, chunk_range, chunk_shift):
     """
 
     if os.stat(input_fasta).st_size == 0: 
-        print('Xemora [ERROR] - Empty xFASTA file generated. Check that XNA bases were present in the sequence of input fasta file.')
+        print('Basehugger [ERROR] - Empty xFASTA file generated. Check that XNA bases were present in the sequence of input fasta file.')
         sys.exit()
 
     else:
@@ -313,7 +313,7 @@ def bed_gen(input_fasta, xna_base, sub_base, chunk_range, chunk_shift):
                                     bed_line = f"{header}\t{x_pos - chunk_range - chunk_shift}\t{x_pos + chunk_range - chunk_shift + 1}\t{xna_base}\t0\t-\n"
                                     bed_fh.write(bed_line)
                                 else: 
-                                    print('Xemora [ERROR] - Default_strand parameter is not set to "+" or "-". Please check lib/xr_params.py')
+                                    print('Basehugger [ERROR] - Default_strand parameter is not set to "+" or "-". Please check lib/xr_params.py')
                                     sys.exit()
         return output_bed
 
@@ -335,7 +335,7 @@ def generate_mod_chunks(pod_file, bam_file, chunk_dir, bed_file, mod_base, kmer_
     """
     chunk_file = os.path.join(chunk_dir, 'mod_chunks.npz')
     if regenerate_chunks:
-        print('Xemora  [STATUS] - Generating chunks for modified basecalling.')
+        print('Basehugger  [STATUS] - Generating chunks for modified basecalling.')
         cmd = 'remora \
           dataset prepare \
           '+pod_file+' \
@@ -355,7 +355,7 @@ def generate_mod_chunks(pod_file, bam_file, chunk_dir, bed_file, mod_base, kmer_
         os.system(cmd)
         return chunk_file
     else:
-        print('Xemora [STATUS] - Skipping modified chunk generation')
+        print('Basehugger [STATUS] - Skipping modified chunk generation')
         return chunk_file
 
 def generate_can_chunks(pod_file, bam_file, chunk_dir, bed_file, can_base, kmer_context, kmer_table_path, regenerate_chunks):
@@ -376,7 +376,7 @@ def generate_can_chunks(pod_file, bam_file, chunk_dir, bed_file, can_base, kmer_
     """
     chunk_file = os.path.join(chunk_dir, 'can_chunks.npz')
     if regenerate_chunks:
-        print('Xemora [STATUS] - Generating chunks for canonical basecalling.') 
+        print('Basehugger [STATUS] - Generating chunks for canonical basecalling.') 
         cmd = 'remora \
             dataset prepare \
             '+pod_file+' \
@@ -394,7 +394,7 @@ def generate_can_chunks(pod_file, bam_file, chunk_dir, bed_file, can_base, kmer_
         cmd += ' --metadata chunk_shift='+str(can_chunk_shift)
         os.system(cmd)
     else:
-        print('Xemora [STATUS] - Skipping canonical chunk generation')
+        print('Basehugger [STATUS] - Skipping canonical chunk generation')
     
     return chunk_file
 
@@ -413,7 +413,7 @@ def merge_chunks(chunk_dir, balance_chunks):
     """
     training_chunks = os.path.join(chunk_dir, 'training_chunks.npz')
     if remerge_chunks:
-        print('Xemora [STATUS] - Merging chunks for training.')
+        print('Basehugger [STATUS] - Merging chunks for training.')
         if balance_chunks:
             cmd = 'remora \
               dataset merge \
@@ -430,7 +430,7 @@ def merge_chunks(chunk_dir, balance_chunks):
               --output-dataset '+os.path.join(chunk_dir,'training_chunks.npz')
             os.system(cmd)
     else: 
-        print('Xemora [STATUS] - Skipping modified and canonical chunk merging')
+        print('Basehugger [STATUS] - Skipping modified and canonical chunk merging')
     return training_chunks
 
 def fetch_xna_pos(xm_header):
@@ -453,7 +453,7 @@ def check_make_dir(directory):
     directory = os.path.expanduser(directory)
     if not os.path.isdir(directory):
         os.makedirs(directory)
-        print('Xemora [STATUS] - Required directory not found. Creating directory: '+directory)
+        print('Basehugger [STATUS] - Required directory not found. Creating directory: '+directory)
     return directory
 
 def main(working_dir, xna_raw_dir, xna_ref_fasta, dna_raw_dir, dna_ref_fasta):
@@ -508,7 +508,7 @@ def main(working_dir, xna_raw_dir, xna_ref_fasta, dna_raw_dir, dna_ref_fasta):
         elif mod_filetype == 'pod5':
             mod_merged_pod5 = pod5_merge(xna_raw_dir, mod_pod_dir, overwrite_pod)
         else:
-            print('Xemora [ERROR] - filetype in XNA raw data directory is not POD5 or FAST5, please check if your directory is correct') 
+            print('Basehugger [ERROR] - filetype in XNA raw data directory is not POD5 or FAST5, please check if your directory is correct') 
             sys.exit()
 
         #Perform basecalling using Dorado

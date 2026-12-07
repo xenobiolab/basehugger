@@ -147,8 +147,8 @@ inference_high_conf_filter_threshold = 0.9
 auto_compute_weights = False
 
 #Weights of model classes for A, C, G, T, X training (Default: [1.0, 1.0, 1.0, 1.0, 1.0]). If auto_compute_weights == True, will do element-wise multiplication to auto computed weights. 
-#model_class_weights_base =[2.0, 1.0, 1.0, 2.0, 0.25] # [0.9363629579544067, 1.1697039604187012, 1.233697533607483, 1.1415742635726929, 3*1.19787118434906] #
-model_class_weights_base =[1.0, 1.0, 1.0, 1.0, 1.0] # [0.9363629579544067, 1.1697039604187012, 1.233697533607483, 1.1415742635726929, 3*1.19787118434906] #
+#model_class_weights_base =[2.0, 1.0, 1.0, 2.0, 0.25] 
+model_class_weights_base =[1.0, 1.0, 1.0, 1.0, 1.0]
 
 #Weights of model classes for A, T, G, C, X training (Default: [1.0, 1.0])
 model_class_weights_binary= [1.0, 1.0]
@@ -224,19 +224,6 @@ learning_high_confidence_filter = False
 # When enabled, automatically adjusts class weights to prevent overfitting/underfitting
 # Overrides learning_high_confidence_filter when both are enabled
 learning_adaptive_loss = False
-
-# Adaptive loss configuration parameters
-# Threshold for detecting overfitting (training >> validation accuracy gap)
-adaptive_loss_overfitting_threshold = 0.1
-
-# Threshold for detecting underfitting (validation >> training accuracy gap) 
-adaptive_loss_underfitting_threshold = -0.05
-
-# Factor to reduce weight when overfitting is detected (Default = 0.7, 30% reduction)
-adaptive_loss_weight_reduction_factor = 0.7
-
-# Factor to increase weight when underfitting is detected (Default = 1.2, 20% increase)
-adaptive_loss_weight_increase_factor = 1.2
 
 # Loss penalty (multiple) applied to incorrect classifications. Default = 1. Note - requires learning_high_confidence_filter = True (Prior work: set to 2.0) 
 learning_weight_misclassification = 3.0 #2.5
@@ -326,7 +313,6 @@ FILTER_POSITIONS = [(5, 3), (24,3)]  # Example: filter out reads that have T (3)
 
 # ===== X CONFIDENCE RATIO ANALYSIS  (Visualized in subplot 3)=====
 SHOW_X_CONFIDENCE_RATIO = True   # Toggle to show X confidence ratio plot
-MIN_X_CONFIDENCE = 0.7 # Only count "X" if P(X) > MIN_X_CONFIDENCE 
 CONFIDENCE_THRESHOLD = 0.90 # Drop all positions where argMax(P(N))<CONFIDENCE_THRESHOLD. Similar to modkit method
 ADAPTIVE_THRESHOLD_PERCENTILE = 0.1 #For auto calculated confidence based on top percentile. 
 

@@ -385,11 +385,6 @@ def train_model(
     warmup_epochs = int(max(0, warmup_epochs))
     base_lrs = [float(pg['lr']) for pg in optimizer.param_groups]
 
-    # Pin the global RNG to a dedicated training seed immediately before the epoch loop.
-    # training_rng_seed = torch_seed
-    # torch.manual_seed(training_rng_seed)
-    # print(f"[Basehugger] - Using training loop seed {training_rng_seed} for reproducible dropout.")
-
     if training_batch_log:
         batch_fp = open(os.path.join(output_dir, 'batch.log'), 'w', buffering=1)
         batch_fp.write("Iteration\tShard\tLoss\n")

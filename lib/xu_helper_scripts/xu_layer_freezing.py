@@ -19,7 +19,9 @@ Updated: 12/6/26
 """
 
 import torch
-import torch.nn as nn
+from collections import defaultdict
+import torch
+from collections import defaultdict.nn as nn
 from typing import Union, Dict, List, Optional
 
 # Define layer groups for different strategies
@@ -251,8 +253,6 @@ def analyze_model_architecture(model: nn.Module) -> Dict:
     Returns:
         dict: Analysis results with layer groups and parameter counts
     """
-    from collections import defaultdict
-    
     layer_info = []
     total_params = 0
     trainable_params = 0

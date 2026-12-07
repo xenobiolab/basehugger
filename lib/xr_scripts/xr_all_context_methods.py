@@ -2,7 +2,7 @@
 """
 xr_all_context_methods.py
 
-Shared functions for Basehugger/Xemora chunk preparation and basecalling
+Shared functions for Basehugger/Basehugger chunk preparation and basecalling
 pipelines (FASTA/xFASTA handling, POD5 merging, Dorado basecalling, minimap2
 alignment, BED generation, and Remora chunk extraction).
 
@@ -74,7 +74,7 @@ def validate_read_directory(reads_dir):
         uniques = list(set(ext_list))
         if (len(uniques) != 1):
             homogenous_files = False
-            print('Xemora [STATUS] - Passed reads directory not homogenous. Filetypes found: {}'.format(uniques))
+            print('Basehugger [STATUS] - Passed reads directory not homogenous. Filetypes found: {}'.format(uniques))
         else:
             filetype = uniques[0]
             
@@ -147,16 +147,16 @@ def process_reads(reads_dir, filetype, target_dir_path, pod_merge):
     """
     # Handle the case where pod_merge is 1 (single convert/copy)
     if pod_merge == 1:
-        print('Xemora [STATUS] - Copying/converting files')
+        print('Basehugger [STATUS] - Copying/converting files')
         single_convert_copy_reads(reads_dir, filetype, target_dir_path)
-        print('Xemora [STATUS] - Files copied/converted')
+        print('Basehugger [STATUS] - Files copied/converted')
     # Handle the case where pod_merge is 'all' (merge all files)
     elif pod_merge == 'all':
-        print('Xemora [STATUS] - Merging all files')
+        print('Basehugger [STATUS] - Merging all files')
         merge_convert_reads(reads_dir, filetype, target_dir_path, 1, [os.path.join(reads_dir, f) for f in os.listdir(reads_dir) if f.endswith(f'.{filetype}')])
     # Handle the case where pod_merge is an integer (batch processing)
     else:
-        print('Xemora [STATUS] - Merging', pod_merge, 'files per batch')
+        print('Basehugger [STATUS] - Merging', pod_merge, 'files per batch')
         try:
             num_files = int(pod_merge)  # Convert pod_merge to an integer
             files = [os.path.join(reads_dir, f) for f in os.listdir(reads_dir) if f.endswith(f'.{filetype}')]  # List of files to process
@@ -213,10 +213,10 @@ def preprocessing_reads_single(
                 cmd += f' -n {max_reads}'
             os.system(cmd)
     else:
-        print(f'Xemora [STATUS] - Skipping basecalling for {dataset_type} bases')
+        print(f'Basehugger [STATUS] - Skipping basecalling for {dataset_type} bases')
         
     #Align using minimap2 and transfer movetable 
-    print('Xemora [STATUS] - Aligning BAM files using minimap2')
+    print('Basehugger [STATUS] - Aligning BAM files using minimap2')
     
     #Flag description: "--score N  0", no deduction for 'N' mismatch; '--secondary no', no secondary aligned reads outputted; '--sam-hit-only', no unaligned reads outputted
     cmd = (
@@ -273,7 +273,7 @@ def parse_cigar(cigar_list):
 
 #Generating a list of references sequences and xna positions to be used in the 'hept corrector' and 'corrections' function 
 def ref_xnapos_gen(ref_fasta, rname_list): #edited to use xna containing fasta 
-    print('Xemora [STATUS] - Extracting XNA position labels from xfasta headers for mapping XNA positions to reference sequence')
+    print('Basehugger [STATUS] - Extracting XNA position labels from xfasta headers for mapping XNA positions to reference sequence')
     pos_list = []
     label_list = []
     
@@ -292,7 +292,7 @@ def ref_xnapos_gen(ref_fasta, rname_list): #edited to use xna containing fasta
                         pos_list.append(int(xna_pos[1]))
                         label_list.append(str(xna_pos[0]))
     except:
-        print('Xemora [ERROR] - Improperly formatted xFasta file for training. Failed to extract XNA labels from reference header. Exiting...')
+        print('Basehugger [ERROR] - Improperly formatted xFasta file for training. Failed to extract XNA labels from reference header. Exiting...')
         sys.exit()
 
     return pos_list, label_list
@@ -467,7 +467,7 @@ def generate_reference_xna_bed_for_basecall_anchor(
     if entry_count == 0:
         raise ValueError(f"No XPOS annotations found in xFASTA: {ref_fasta}")
     print(
-        f"Xemora [STATUS] - Wrote {entry_count} XNA positions across "
+        f"Basehugger [STATUS] - Wrote {entry_count} XNA positions across "
         f"{len(reference_ids)} eligible references to {output_bed}"
     )
     return output_bed
@@ -573,43 +573,12 @@ def filter_alignment_for_basecall_anchor(
             if kept_read_ids:
                 ids_handle.write('\n')
     print(
-        "Xemora [STATUS] - Basecall-anchor alignment filtering: "
+        "Basehugger [STATUS] - Basecall-anchor alignment filtering: "
         + ', '.join(f"{key}={value}" for key, value in sorted(counts.items()))
     )
     if counts['kept'] == 0:
         raise ValueError(f"Basecall-anchor filtering retained zero reads from {alignment_path}")
     return output_bam
-'''
-### Section to filter by NXN region, WIP 
-def find_N_regions(ref_fasta, padding = 5):
-    """
-    Detect the first and last 'N' in a reference FASTA and determine regions for filtering.
-    
-    Args:
-        ref_fasta (str): Path to the reference FASTA file.
-        padding (int): Number of bases to extend around the first and last 'N'.
-    
-    Returns:
-        tuple: Start and end positions for the region.
-    """
-    print(ref_fasta)
-    with open(ref_fasta, 'r') as f:
-        sequence = ""
-        for line in f:
-            if not line.startswith('>'):
-                sequence += line.strip()
-                
-    first_N = sequence.find('N')
-    last_N = sequence.rfind('N')
-    
-    if first_N == -1 or last_N == -1:
-        raise ValueError("No 'N' found in the reference sequence.")
-    
-    region_start = max(0, first_N - padding)
-    region_end = min(len(sequence), last_N + padding)
-    
-    return region_start, region_end
-'''
 
 def find_N_regions(ref_fasta, padding=5):
     """
@@ -622,7 +591,7 @@ def find_N_regions(ref_fasta, padding=5):
     Returns:
         dict: Mapping from sequence ID to (region_start, region_end).
     """
-    print(f"Xemora [STATUS] - Finding N regions in: {ref_fasta}")
+    print(f"Basehugger [STATUS] - Finding N regions in: {ref_fasta}")
     regions = {}
 
     for record in SeqIO.parse(ref_fasta, "fasta"):
@@ -632,7 +601,7 @@ def find_N_regions(ref_fasta, padding=5):
         last_N = sequence.rfind('N')
 
         if first_N == -1 or last_N == -1:
-            print(f"Xemora [WARNING] - No 'N' found in {seq_id}, skipping.")
+            print(f"Basehugger [WARNING] - No 'N' found in {seq_id}, skipping.")
             continue
 
         region_start = max(0, first_N - padding)
@@ -641,156 +610,10 @@ def find_N_regions(ref_fasta, padding=5):
         regions[seq_id] = (region_start, region_end)
 
     if not regions:
-        raise ValueError("Xemora [ERROR] - No 'N' regions found in any sequence.")
+        raise ValueError("Basehugger [ERROR] - No 'N' regions found in any sequence.")
 
     return regions
 
-'''
-def filter_reads_by_region(
-    sam_file,
-    output_dir,
-    ref_fasta,
-    padding,
-    min_alignment_fraction,
-    max_deletions=0,
-    max_insertions=0,
-    samtools_threads=1,
-):
-    """
-    Filter reads in a SAM file by a specific region, alignment fraction, and number of deletions and insertions.
-    
-    Parameters:
-        sam_file (str): Path to the input SAM file.
-        output_dir (str): Directory where the output files will be saved.
-        ref_fasta (str): Path to the reference FASTA file.
-        padding (int): Padding around the region to be considered.
-        min_alignment_fraction (float): Minimum alignment fraction to retain a read.
-        max_deletions (int): Maximum number of deletions allowed in a read.
-        max_insertions (int): Maximum number of insertions allowed in a read.
-        
-    Returns:
-        str: Path to the filtered output SAM file.
-    """
-    # Determine the region start and end positions with padding
-    region_start, region_end = find_N_regions(ref_fasta, padding)
-    print(f"Region start: {region_start}, Region end: {region_end}")
-
-    # Define paths for temporary BAM files and final output SAM file
-    bam_file = os.path.join(output_dir, "temp.bam")
-    sorted_bam_file = os.path.join(output_dir, "sorted_temp.bam")
-    bam_index = sorted_bam_file + ".bai"
-    output_sam = os.path.join(output_dir, "randomer_preserved.sam")
-
-    # Convert SAM to BAM using samtools
-    cmd = f"samtools view -Sb -h {sam_file} -o {bam_file}"
-    os.system(cmd)
-
-    # Sort the BAM file using samtools
-    cmd_sort = f"samtools sort {bam_file} -o {sorted_bam_file}"
-    os.system(cmd_sort)
-
-    # Index the sorted BAM file using samtools
-    cmd_index = f"samtools index {sorted_bam_file}"
-    os.system(cmd_index)
-
-    # Remove the unsorted BAM file to save space
-    os.remove(bam_file)
-
-    with pysam.AlignmentFile(sorted_bam_file, "rb") as bam_in, \
-         pysam.AlignmentFile(output_sam, "wh", header=bam_in.header) as sam_out:
-
-        # Count total number of reads for the progress bar
-        total_reads = sum(1 for _ in bam_in)
-        bam_in.reset()  # Reset BAM file iterator
-
-        # Initialize counters for aligned, forward, and reverse reads
-        total_aligned_reads = 0
-        total_forward_reads = 0
-        total_reverse_reads = 0
-
-        # Count original BAM file reads
-        for read in bam_in:
-            if not read.is_unmapped:
-                total_aligned_reads += 1
-                if read.is_reverse:
-                    total_reverse_reads += 1
-                else:
-                    total_forward_reads += 1
-        bam_in.reset()  # Reset BAM file iterator again
-
-        # Initialize counters for filtered reads
-        filtered_reads_count = 0
-        filtered_forward_reads = 0
-        filtered_reverse_reads = 0
-
-        # Filter reads by region and criteria
-        with alive_bar(total_reads, title="Filtering Reads by Region") as bar:
-            for read in bam_in:
-                # Skip reads that are unaligned, secondary, or supplementary
-                if read.is_unmapped or read.is_secondary or read.is_supplementary:
-                    bar()
-                    continue
-
-                if read.cigartuples is None:
-                    # Skip reads without CIGAR tuples
-                    bar()
-                    continue
-
-                deletions = 0
-                insertions = 0
-                alignment_length = 0
-                ref_pos = read.reference_start
-
-                region_length = region_end - region_start + 1
-
-                # Process CIGAR operations
-                for op, length in read.cigartuples:
-                    if op == 0:  # M (alignment match)
-                        for i in range(length):
-                            if ref_pos + i >= region_start and ref_pos + i <= region_end:
-                                alignment_length += 1
-                        ref_pos += length
-                    elif op == 1:  # I (insertion)
-                        if ref_pos >= region_start and ref_pos <= region_end:
-                            insertions += length
-                    elif op == 2:  # D (deletion)
-                        if ref_pos + length >= region_start and ref_pos <= region_end:
-                            for i in range(length):
-                                if ref_pos + i >= region_start and ref_pos + i <= region_end:
-                                    deletions += 1
-                        ref_pos += length
-                    elif op == 3:  # N (skipped region)
-                        ref_pos += length
-
-                # Calculate alignment fraction
-                alignment_fraction = alignment_length / region_length if region_length > 0 else 0
-
-                # Write the read to output SAM if it meets the criteria
-                if alignment_fraction >= min_alignment_fraction and deletions <= max_deletions and insertions <= max_insertions:
-                    sam_out.write(read)
-                    filtered_reads_count += 1
-                    if read.is_reverse:
-                        filtered_reverse_reads += 1
-                    else:
-                        filtered_forward_reads += 1
-                bar()
-
-    # Print summary statistics
-    print(f"Total reads in original SAM file: {total_reads}")
-    print(f"Total aligned reads in original SAM file: {total_aligned_reads}")
-    print(f"Total forward aligned reads in original SAM file: {total_forward_reads}")
-    print(f"Total reverse aligned reads in original SAM file: {total_reverse_reads}")
-    print(f"Total reads in filtered SAM file: {filtered_reads_count}")
-    print(f"Total forward aligned reads in filtered SAM file: {filtered_forward_reads}")
-    print(f"Total reverse aligned reads in filtered SAM file: {filtered_reverse_reads}")
-    print("Filtering completed. Filtered SAM file saved to", output_sam)
-    
-    # Clean up temporary sorted BAM file and its index
-    os.remove(sorted_bam_file)
-    os.remove(bam_index)
-    
-    return output_sam
-'''
 def filter_reads_by_region(
     sam_file,
     output_dir,
@@ -823,7 +646,7 @@ def filter_reads_by_region(
     """
     # Load per-reference N regions
     regions_by_seq = regions if regions is not None else find_N_regions(ref_fasta, padding)
-    print(f"Xemora [STATUS] - N region map: {regions_by_seq}")
+    print(f"Basehugger [STATUS] - N region map: {regions_by_seq}")
 
     # Define paths for temporary BAM files and final output SAM file
     bam_file = os.path.join(output_dir, "temp.bam")

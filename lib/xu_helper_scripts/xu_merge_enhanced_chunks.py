@@ -24,6 +24,7 @@ Updated: 12/6/26
 """
 
 import numpy as np
+import traceback
 import pandas as pd
 import os
 import sys
@@ -508,7 +509,6 @@ Examples:
     except Exception as e:
         print(f"\nERROR: Unexpected error during merge: {str(e)}")
         if args.verbose:
-            import traceback
             traceback.print_exc()
         sys.exit(1)
 

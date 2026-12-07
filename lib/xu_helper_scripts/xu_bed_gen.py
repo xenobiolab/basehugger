@@ -70,32 +70,32 @@ def check_fasta(fasta_file, xna_base_pairs):
     bool: True if an XNA base is found in any of the sequences, False otherwise.
     """
     
-    print('Xemora [STATUS] - Checking inputted fasta file for XNAs')
-    print(f'Xemora [DEBUG] - Looking for XNAs: {xna_base_pairs}')
+    print('Basehugger [STATUS] - Checking inputted fasta file for XNAs')
+    print(f'Basehugger [DEBUG] - Looking for XNAs: {xna_base_pairs}')
     
     # Convert the xna_base_pairs to a set of individual XNA characters
     xna_bases = set(''.join(xna_base_pairs))
-    print(f'Xemora [DEBUG] - Individual XNA bases: {xna_bases}')
+    print(f'Basehugger [DEBUG] - Individual XNA bases: {xna_bases}')
     
     try:
         # Parse the FASTA file
         with open(fasta_file, "r") as fh:
             for record in SeqIO.parse(fh, "fasta"):
                 sequence = set(str(record.seq).upper())  # Convert sequence to a set of unique bases
-                print(f'Xemora [DEBUG] - Sequence {record.id}: unique bases = {sequence}')
+                print(f'Basehugger [DEBUG] - Sequence {record.id}: unique bases = {sequence}')
                 
                 # Check if any XNA base is present in the sequence
                 intersection = xna_bases.intersection(sequence)
                 if intersection:
-                    print(f'Xemora [STATUS] - XNA found in input fasta: {intersection}, performing hardswap')
+                    print(f'Basehugger [STATUS] - XNA found in input fasta: {intersection}, performing hardswap')
                     return True  # Return True if there is any intersection (XNA found)
         
         # If no XNA is found after checking all sequences
-        print('Xemora [STATUS] - No XNA found in input fasta, performing all base validation')
+        print('Basehugger [STATUS] - No XNA found in input fasta, performing all base validation')
         return False
         
     except Exception as e:
-        print(f'Xemora [ERROR] - Error checking FASTA file: {e}')
+        print(f'Basehugger [ERROR] - Error checking FASTA file: {e}')
         return None
 
 #Step 0: FASTA to xFASTA conversion
@@ -118,7 +118,7 @@ def xfasta_conversion(fasta_file, ref_dir):
         convert_fasta_to_xfasta(os.path.expanduser(fasta_file), xfasta_filepath)
         return xfasta_filepath
     else: 
-        print('Xemora  [ERROR] - Reference fasta xna file not file. Please check file exist or file path.')
+        print('Basehugger  [ERROR] - Reference fasta xna file not file. Please check file exist or file path.')
         sys.exit()
 
 def copy_fasta(ref_fasta, ref_dir):
@@ -289,7 +289,7 @@ def full_read_bed(ref_lengths, xna_base, sub_base, ref_dir, mod_chunk_range=0, m
                     bed_line = f"{ref_name}\t{read_center - mod_chunk_range - mod_chunk_shift}\t{read_center + mod_chunk_range - mod_chunk_shift + 1}\t{xna_base}\t0\t{default_strand}\n"
                     bed_fh.write(bed_line)
                 else: 
-                    print('Xemora [ERROR] - Default_strand parameter is not set to "+" or "-". Please check lib/xr_params.py')
+                    print('Basehugger [ERROR] - Default_strand parameter is not set to "+" or "-". Please check lib/xr_params.py')
                     sys.exit()
             else:
                 #Full sequence 
@@ -354,7 +354,7 @@ def main():
         print(f"Full read BED file generated: {bed_file}")
     else:
         # Error case - xna_present is None or unexpected value
-        print(f'Xemora [ERROR] - Unexpected xna_present value: {xna_present}')
+        print(f'Basehugger [ERROR] - Unexpected xna_present value: {xna_present}')
         print('This indicates an error in the check_fasta function.')
         sys.exit(1)
     

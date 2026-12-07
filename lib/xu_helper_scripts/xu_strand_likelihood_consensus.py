@@ -41,7 +41,6 @@ implemented via NumPy (np.log) and stabilized using logsumexp.
 
 9. Consensus Basecall:
    Consensus Base = argmax_{b in {A, C, G, T, X}} [ ln L(b) ]
-"""
 
 By: J. R. Sumabat, G. M. Loia, and J. A. Marchand
 Updated: 12/6/26

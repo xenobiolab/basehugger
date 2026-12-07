@@ -73,13 +73,13 @@ def get_fast5_subdir(fast5_dir):
         fast5_files = list(Path(path).rglob("*.fast5" ))
         if len(fast5_files)>0:
             fast5_subdir = os.path.dirname(fast5_files[0])
-            print('Xemora [STATUS] - Found '+str(len(fast5_files))+' fast5 files in '+fast5_dir)
+            print('Basehugger [STATUS] - Found '+str(len(fast5_files))+' fast5 files in '+fast5_dir)
             return fast5_subdir
         else: 
-            print('Xemora [ERROR] - Could not find Fast5 files in specified directory. Check .fast5 exist.')
+            print('Basehugger [ERROR] - Could not find Fast5 files in specified directory. Check .fast5 exist.')
             return False
     else: 
-        print('Xemora [ERROR] - Could not find Fast5 directory. Check path')
+        print('Basehugger [ERROR] - Could not find Fast5 directory. Check path')
         return False
 
 def get_pod5_subdir(pod5_dir): 
@@ -88,13 +88,13 @@ def get_pod5_subdir(pod5_dir):
         pod5_files = list(Path(path).rglob("*.pod5" ))
         if len(pod5_files)>0:
             pod5_subdir = os.path.dirname(pod5_files[0])
-            print('Xemora [STATUS] - Found '+str(len(pod5_files))+' POD5 files in '+pod5_dir)
+            print('Basehugger [STATUS] - Found '+str(len(pod5_files))+' POD5 files in '+pod5_dir)
             return pod5_subdir
         else: 
-            print('Xemora [ERROR] - Could not find POD5 files in specified directory. Check .pod5 exist.')
+            print('Basehugger [ERROR] - Could not find POD5 files in specified directory. Check .pod5 exist.')
             return False
     else: 
-        print('Xemora [ERROR] - Could not find POD5 directory. Check path')
+        print('Basehugger [ERROR] - Could not find POD5 directory. Check path')
         return False
 
 #Check if working directory exists, if not create it. 
@@ -102,7 +102,7 @@ def check_make_dir(directory):
     directory = os.path.expanduser(directory)
     if not os.path.isdir(directory):
         os.makedirs(directory)
-        print('Xemora [STATUS] - Required directory not found. Creating directory: '+directory)
+        print('Basehugger [STATUS] - Required directory not found. Creating directory: '+directory)
     return directory
 
 #Fast5 to pod5 conversion
