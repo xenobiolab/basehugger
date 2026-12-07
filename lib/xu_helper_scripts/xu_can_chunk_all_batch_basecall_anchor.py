@@ -11,7 +11,7 @@ UB script, it keeps only reads that cover the UB region without indels.
 
 Steps: reference -> xFASTA, POD5 batches, Dorado + minimap2, region filter (UB +- 5
 bases fully aligned, no indels), strand filter, Remora control chunks at the UB
-position(s) +- XEMORA_CHUNK_RANGE, then one merged chunk file.
+position(s) +- can_chunk_range, then one merged chunk file.
 
 Run from the repo root with the bh-3.11 environment (Dorado from `basehugger.py setup`)
 after setting the parameters in the Parameters section below:

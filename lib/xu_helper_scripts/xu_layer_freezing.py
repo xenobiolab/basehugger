@@ -19,9 +19,8 @@ Updated: 12/6/26
 """
 
 import torch
+import torch.nn as nn
 from collections import defaultdict
-import torch
-from collections import defaultdict.nn as nn
 from typing import Union, Dict, List, Optional
 
 # Define layer groups for different strategies
