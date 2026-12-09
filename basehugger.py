@@ -152,6 +152,8 @@ def build_parser():
                            'training sets. Off by default: indels are filtered at consensus (--indel-filter-mode)')
     prep.add_argument('--full-length', action='store_true',
                       help='Keep only reads whose alignment spans the whole reference (first to last base)')
+    prep.add_argument('--no-indels', action='store_true',
+                      help='Keep only reads whose alignment has no insertion or deletion anywhere')
     prep.add_argument('--reads-per-reference', type=int, default=None, metavar='N',
                       help='Keep the first N reads (after filtering) of each reference, in chunks and BAM')
     prep.add_argument('--ref-anchor', action='store_true',
@@ -317,6 +319,7 @@ def run_command(args):
             ref_anchor=args.ref_anchor,
             full_length=args.full_length,
             reads_per_reference=args.reads_per_reference,
+            no_indels=args.no_indels,
         )
         print('\nNext step:')
         print(f"  python {os.path.join(BASEHUGGER_ROOT, 'basehugger.py')} inference "

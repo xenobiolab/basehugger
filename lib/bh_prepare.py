@@ -279,11 +279,13 @@ def write_window_beds(xfasta_path, bed_prefix, label, strand, chunk_range, chunk
     return windows
 
 
-def split_bam_by_reference(bam_path, references, output_dir, full_length=False, max_reads=None):
+def split_bam_by_reference(bam_path, references, output_dir, full_length=False, max_reads=None,
+                           no_indels=False):
     """
     Write one indexed BAM per reference holding only the reads aligned to it.
     full_length keeps only alignments spanning the whole reference (first to last base,
-    0-based start 0; soft clips allowed). max_reads keeps the first N reads per reference
+    0-based start 0; soft clips allowed). no_indels drops alignments with any insertion or
+    deletion (CIGAR I/D). max_reads keeps the first N reads per reference
     in BAM (coordinate) order.
     Returns {reference ID: (BAM path, read count)}.
     """
@@ -300,6 +302,8 @@ def split_bam_by_reference(bam_path, references, output_dir, full_length=False, 
                         if max_reads and count >= max_reads:
                             break
                         if full_length and (read.reference_start != 0 or read.reference_end != length):
+                            continue
+                        if no_indels and any(op in (1, 2) for op, _ in read.cigartuples):
                             continue
                         destination.write(read)
                         count += 1
@@ -408,6 +412,7 @@ def run_prepare(
     ref_anchor=False,
     full_length=False,
     reads_per_reference=None,
+    no_indels=False,
 ):
     """Run single-context chunk preparation. Returns the manifest dict."""
     start_time = time.time()
@@ -510,7 +515,8 @@ def run_prepare(
         split_dir = os.path.join(batch_bam_dir, 'by_reference')
         os.makedirs(split_dir, exist_ok=True)
         split = split_bam_by_reference(filtered_bam, [(w['reference'], w['tag']) for w in windows], split_dir,
-                                       full_length=full_length, max_reads=reads_per_reference)
+                                       full_length=full_length, max_reads=reads_per_reference,
+                                       no_indels=no_indels)
         pod5_path = os.path.join(dirs['pod5'], name + '.pod5')
         for w in windows:
             ref_bam, n_reads = split[w['reference']]
@@ -579,6 +585,7 @@ def run_prepare(
         'anchor': anchor,
         'full_length': full_length,
         'reads_per_reference': reads_per_reference,
+        'no_indels': no_indels,
         'num_reads': num_reads,
         'max_reads': max_reads,
     }
