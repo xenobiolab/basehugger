@@ -121,6 +121,9 @@ complement. Run `prepare` once per strand on the same POD5 for `pair`.
 | `--kmer-context` | `4 4` | |
 | `--pod-merge` | 500 | POD5 files per batch |
 | `--region-filter` | off | Keep only reads covering UB ± 5 without indels (for training sets; indels are otherwise filtered at consensus) |
+| `--full-length` | off | Keep only reads whose alignment spans the whole reference |
+| `--reads-per-reference N` | all | First N reads of each reference (after filtering), in chunks and BAM |
+| `--ref-anchor` | off | Reference-anchored chunks (`*_ref_anchor_chunks.npz`) instead of basecall-anchored; inference/consensus position mapping assumes basecall-anchored chunks |
 | `--rebasecall` | off | Ignore existing basecalls |
 | `-t, --threads` | 8 | |
 

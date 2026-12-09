@@ -150,6 +150,14 @@ def build_parser():
     prep.add_argument('--region-filter', action='store_true',
                       help='Keep only reads that cover the UB region (UB +- 5) without indels; for building '
                            'training sets. Off by default: indels are filtered at consensus (--indel-filter-mode)')
+    prep.add_argument('--full-length', action='store_true',
+                      help='Keep only reads whose alignment spans the whole reference (first to last base)')
+    prep.add_argument('--reads-per-reference', type=int, default=None, metavar='N',
+                      help='Keep the first N reads (after filtering) of each reference, in chunks and BAM')
+    prep.add_argument('--ref-anchor', action='store_true',
+                      help='Reference-anchored chunks (one per reference position, sequence = reference) '
+                           'instead of basecall-anchored. Inference/consensus position mapping assumes '
+                           'basecall-anchored chunks')
     prep.add_argument('--dorado', default=default_dorado, help='Dorado executable (set by setup)')
     prep.add_argument('--dorado-model', default=default_dorado_model, help='Dorado basecalling model (set by setup)')
     prep.add_argument('--rebasecall', action='store_true', help='Basecall again even if basecall BAMs exist')
@@ -306,6 +314,9 @@ def run_command(args):
             max_reads=args.max_reads,
             num_reads=args.num_reads,
             threads=args.threads,
+            ref_anchor=args.ref_anchor,
+            full_length=args.full_length,
+            reads_per_reference=args.reads_per_reference,
         )
         print('\nNext step:')
         print(f"  python {os.path.join(BASEHUGGER_ROOT, 'basehugger.py')} inference "

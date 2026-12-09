@@ -13,8 +13,9 @@ consensus, using the xr_* helpers in lib/xr_scripts/:
     4. minimap2 alignment, strand filter; optional region filter (--region-filter: reads
        cover the UB region without indels, for training sets)
     5. Reference BEDs for the extraction window: XNA positions and DNA positions
-    6. Remora basecall-anchored chunks: XNA positions labeled 1 (--mod-base),
-       DNA positions labeled 0 (--mod-base-control); then one merged file
+    6. Remora chunks, basecall-anchored (default) or reference-anchored (--ref-anchor):
+       XNA positions labeled 1 (--mod-base), DNA positions labeled 0
+       (--mod-base-control); then one merged file
 
 Extraction window: with one XNA, [pos - range, pos + range]. With several
 UBs in a reference (any type), one window from (first UB - range) to
@@ -278,9 +279,12 @@ def write_window_beds(xfasta_path, bed_prefix, label, strand, chunk_range, chunk
     return windows
 
 
-def split_bam_by_reference(bam_path, references, output_dir):
+def split_bam_by_reference(bam_path, references, output_dir, full_length=False, max_reads=None):
     """
     Write one indexed BAM per reference holding only the reads aligned to it.
+    full_length keeps only alignments spanning the whole reference (first to last base,
+    0-based start 0; soft clips allowed). max_reads keeps the first N reads per reference
+    in BAM (coordinate) order.
     Returns {reference ID: (BAM path, read count)}.
     """
     out = {}
@@ -291,7 +295,12 @@ def split_bam_by_reference(bam_path, references, output_dir):
             count = 0
             with pysam.AlignmentFile(path, 'wb', template=source) as destination:
                 if reference in contigs:
+                    length = source.get_reference_length(reference)
                     for read in source.fetch(reference):
+                        if max_reads and count >= max_reads:
+                            break
+                        if full_length and (read.reference_start != 0 or read.reference_end != length):
+                            continue
                         destination.write(read)
                         count += 1
             pysam.index(path)
@@ -310,14 +319,24 @@ def remora_env():
 
 
 def remora_prepare(pod5_path, bam_path, bed_path, output_npz, mod_base, max_chunks_per_read,
-                   chunk_context, kmer_context, num_reads=None, alignment_workers=2, chunk_workers=4):
-    """Extract chunks at the BED positions; mod_base=None labels them canonical (0)."""
+                   chunk_context, kmer_context, num_reads=None, alignment_workers=2, chunk_workers=4,
+                   ref_anchor=False):
+    """
+    Extract chunks at the BED positions; mod_base=None labels them canonical (0).
+
+    Basecall anchor (default): chunks sit on the basecall bases aligned to the BED
+    positions (sequence = basecalls; read_focus_bases = basecall index). Inserted
+    basecalls are never extracted, and deleted reference bases have no chunk of their own.
+    Reference anchor (ref_anchor=True): one chunk per BED position covered by the read,
+    sequence = reference, signal refined against the reference; read_focus_bases are
+    reference positions relative to the alignment, in read orientation.
+    """
     label_args = ['--mod-base', mod_base, mod_base] if mod_base else ['--mod-base-control']
     cmd = [
         tool_path('remora'), 'dataset', 'prepare', pod5_path, bam_path,
         '--output-remora-training-file', output_npz,
         '--focus-reference-positions', bed_path,
-        '--basecall-anchor',
+        *([] if ref_anchor else ['--basecall-anchor']),
         '--max-chunks-per-read', str(max_chunks_per_read),
         '--num-extract-alignment-workers', str(alignment_workers),
         '--num-extract-chunks-workers', str(chunk_workers),
@@ -386,6 +405,9 @@ def run_prepare(
     max_reads=0,
     num_reads=None,
     threads=8,
+    ref_anchor=False,
+    full_length=False,
+    reads_per_reference=None,
 ):
     """Run single-context chunk preparation. Returns the manifest dict."""
     start_time = time.time()
@@ -412,6 +434,8 @@ def run_prepare(
     xfasta_path, xna_info = prepare_reference(ref_fasta, dirs['references'], xna, strand)
     mod_letter, strand = xna_info['letter'], xna_info['strand']
     file_tag = xna_info['name'] or 'DNA'
+    anchor = 'ref_anchor' if ref_anchor else 'bc_anchor'
+    log(f"{'Reference' if ref_anchor else 'Basecall'}-anchored chunks")
     log(f"Label {xna_info['name'] or 'none (all DNA)'}"
         + (f' (letter {mod_letter})' if mod_letter else '') + f", {strand} strand reads")
 
@@ -485,7 +509,8 @@ def run_prepare(
         #    XNA positions labeled 1, the rest of the window labeled 0
         split_dir = os.path.join(batch_bam_dir, 'by_reference')
         os.makedirs(split_dir, exist_ok=True)
-        split = split_bam_by_reference(filtered_bam, [(w['reference'], w['tag']) for w in windows], split_dir)
+        split = split_bam_by_reference(filtered_bam, [(w['reference'], w['tag']) for w in windows], split_dir,
+                                       full_length=full_length, max_reads=reads_per_reference)
         pod5_path = os.path.join(dirs['pod5'], name + '.pod5')
         for w in windows:
             ref_bam, n_reads = split[w['reference']]
@@ -499,8 +524,9 @@ def run_prepare(
                 if w[f'{kind}_bed']:
                     entry['chunks'].append(remora_prepare(
                         pod5_path, ref_bam, w[f'{kind}_bed'],
-                        os.path.join(split_dir, f"{prefix}_{file_tag}_{w['tag']}_{name}_{kind}_chunks.npz"),
-                        label, w[f'max_{kind}'], chunk_context, kmer_context, num_reads=num_reads))
+                        os.path.join(split_dir, f"{prefix}_{file_tag}_{w['tag']}_{name}_{kind}_{anchor}_chunks.npz"),
+                        label, w[f'max_{kind}'], chunk_context, kmer_context, num_reads=num_reads,
+                        ref_anchor=ref_anchor))
 
     # 6. One chunk file and one BAM per reference for the whole run
     references = []
@@ -510,7 +536,7 @@ def run_prepare(
             log(f"WARNING: no reads kept for {w['reference']}; no chunk file written for it")
             continue
         stem = f'{prefix}_{file_tag}' if single else f"{prefix}_{file_tag}_{w['tag']}"
-        ref_chunks = os.path.join(dirs['chunks'], f'{stem}_bc_anchor_chunks.npz')
+        ref_chunks = os.path.join(dirs['chunks'], f'{stem}_{anchor}_chunks.npz')
         ref_bam = os.path.join(dirs['bam'], f'{stem}_aligned.bam')
         if len(entry['chunks']) == 1:
             shutil.move(entry['chunks'][0], ref_chunks)
@@ -550,6 +576,9 @@ def run_prepare(
         'dorado': dorado,
         'dorado_model': dorado_model,
         'region_filter': region_filter,
+        'anchor': anchor,
+        'full_length': full_length,
+        'reads_per_reference': reads_per_reference,
         'num_reads': num_reads,
         'max_reads': max_reads,
     }
